@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-type="software" data-radius="soft" data-buttons="solid">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta name="description" content="מחולל בריפים אינטראקטיבי למעצבים וסטודיואים: שם מותג דו-לשוני, אישיות, פלטת צבעים וייצוא ספסימן PNG." />
+  <meta name="theme-color" content="#F8F8F6" />
   <title>רולטה - אתגר המיתוג הגדול</title>
 
-  <!-- Google Fonts: Gveret Levin (Handwritten), Rubik (Refined Editorial Body), IBM Plex Mono -->
+  <!-- Google Fonts: Fredoka (Display Headings), IBM Plex Sans & Hebrew (Subheadings), Rubik (Editorial Body), IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=IBM+Plex+Mono:wght@400;500&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,8 +23,9 @@
         extend: {
           fontFamily: {
             sans: ['Rubik', 'sans-serif'],
-            display: ['Gveret Levin', 'Rubik', 'sans-serif'],
-            hand: ['Gveret Levin', 'cursive', 'sans-serif'],
+            subheading: ['IBM Plex Sans Hebrew', 'IBM Plex Sans', 'sans-serif'],
+            display: ['Fredoka', 'IBM Plex Sans Hebrew', 'sans-serif'],
+            hand: ['Fredoka', 'IBM Plex Sans Hebrew', 'sans-serif'],
             mono: ['IBM Plex Mono', 'monospace'],
           },
           colors: {
@@ -41,7 +46,7 @@
       --bg-canvas: #F8F8F6;
       --bg-surface: #FFFFFF;
       --text-ink: #141413;
-      --text-muted: #6E6D68;
+      --text-muted: #5C5B57;
       --border-hairline: #E6E5E0;
       --grid-line: rgba(20, 20, 19, 0.025);
       --die-bg: #F4F4F1;
@@ -52,14 +57,17 @@
       --bg-canvas: #0E0E0E;
       --bg-surface: #171717;
       --text-ink: #F2F2EF;
-      --text-muted: #989792;
+      --text-muted: #A1A09A;
       --border-hairline: #272725;
       --grid-line: rgba(255, 255, 255, 0.025);
       --die-bg: #222220;
       --die-stroke: #E4E4E0;
     }
 
-    /* Minimalist Editorial Grid & Custom Tactile Animations */
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg-canvas);
       color: var(--text-ink);
@@ -72,38 +80,108 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    /* Skip Link Accessibility */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      right: 16px;
+      z-index: 100;
+      background: var(--text-ink);
+      color: var(--bg-surface);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 16px;
+      outline: 2px solid #E04F33;
+      outline-offset: 2px;
+    }
+
+    /* Hero Entrance Once on Load */
+    @keyframes heroEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    [data-enter] {
+      animation: heroEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Quiet Hover Micro-Animations (2px lift, step & press) */
+    .ui-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .ui-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .ui-btn {
+      min-height: 44px;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .ui-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .ui-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
     @keyframes dieRoll {
       0% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(-18deg) scale(1.12); }
-      55% { transform: rotate(14deg) scale(0.95); }
-      80% { transform: rotate(-6deg) scale(1.04); }
+      35% { transform: rotate(-14deg) scale(1.08); }
+      70% { transform: rotate(10deg) scale(0.97); }
       100% { transform: rotate(0deg) scale(1); }
     }
 
     @keyframes cardPop {
-      0% { opacity: 0.45; transform: translateY(6px); }
+      0% { opacity: 0.6; transform: translateY(4px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
     .animate-die-roll {
-      animation: dieRoll 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: dieRoll 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .animate-card-pop {
-      animation: cardPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: cardPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .font-hand {
-      font-family: 'Gveret Levin', 'Rubik', sans-serif;
-      font-weight: 400 !important;
-      letter-spacing: 0.035em;
+      font-family: 'Fredoka', 'IBM Plex Sans Hebrew', 'IBM Plex Sans', sans-serif;
+      font-weight: 500 !important;
+      letter-spacing: 0.015em;
+    }
+
+    .font-subheading {
+      font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans', sans-serif;
+      letter-spacing: -0.01em;
     }
 
     .shadow-xs {
       box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
-    /* Custom subtle scrollbar */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .ui-card:hover, .ui-btn:hover, .ui-btn:active {
+        transform: none !important;
+      }
+    }
+
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -119,13 +197,14 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-ink selection:text-surface">
 
-  <!-- Top Studio Meta Bar -->
-  <div class="border-b border-hairline bg-surface/85 backdrop-blur-md sticky top-0 z-30 transition-colors">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between text-xs sm:text-sm">
-      <div class="flex items-center gap-3">
-        <!-- Roulette / Wheel of Fortune SVG Logo -->
+  <a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+  <!-- Top Studio Navigation Bar -->
+  <header class="border-b border-hairline bg-surface/90 backdrop-blur-md sticky top-0 z-30 transition-colors">
+    <nav aria-label="ניווט ראשי" class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between text-xs sm:text-sm">
+      <a href="#hero-section" class="flex items-center gap-3 min-h-[44px] text-ink focus-visible:outline-2 focus-visible:outline-accent rounded-lg">
         <span id="brandWheelLogo" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ink text-surface shadow-xs transition-transform duration-500">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.75" />
             <circle cx="12" cy="12" r="2.2" fill="#E04F33" />
             <line x1="12" y1="2.5" x2="12" y2="9.8" stroke="currentColor" stroke-width="1.3" />
@@ -140,188 +219,234 @@
           </svg>
         </span>
         <span class="font-hand tracking-wide text-ink text-base sm:text-lg">רולטה — אתגר המיתוג הגדול</span>
-      </div>
+      </a>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2 sm:gap-3">
         <!-- Dark / Light Theme Toggle -->
-        <button id="themeToggleBtn" type="button" title="החלף ערכת נושא"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-hairline bg-canvas hover:border-ink transition text-xs sm:text-sm font-medium text-ink cursor-pointer">
-          <span id="themeIcon">🌙</span>
+        <button id="themeToggleBtn" type="button" aria-label="החלף ערכת נושא"
+          class="ui-btn inline-flex items-center gap-2 px-4 py-2 rounded-full border border-hairline bg-canvas hover:border-ink text-xs sm:text-sm font-medium text-ink cursor-pointer">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
           <span class="hidden sm:inline" id="themeLabel">מצב כהה</span>
         </button>
 
         <!-- Sound toggle button -->
-        <button id="soundToggleBtn" type="button" title="צלילי רולטה וקוביות"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-hairline bg-canvas hover:border-ink transition text-xs sm:text-sm font-medium text-ink cursor-pointer">
-          <span id="soundIcon">🔊</span>
+        <button id="soundToggleBtn" type="button" aria-label="הפעל או השתק צלילי רולטה"
+          class="ui-btn inline-flex items-center gap-2 px-4 py-2 rounded-full border border-hairline bg-canvas hover:border-ink text-xs sm:text-sm font-medium text-ink cursor-pointer">
+          <span id="soundIcon" aria-hidden="true">🔊</span>
           <span class="hidden sm:inline" id="soundLabel">סאונד</span>
         </button>
 
-        <!-- Copy Brief quick header trigger -->
-        <button id="headerCopyBriefBtn" type="button"
-          class="hidden sm:inline-flex items-center gap-2 px-5 py-2 rounded-full border border-hairline bg-surface hover:border-ink transition text-xs sm:text-sm font-medium text-ink cursor-pointer">
-          <span>העתק בריף</span>
-        </button>
-
         <!-- Saved Briefs Drawer Trigger -->
-        <button id="openSavedBtn" type="button"
-          class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-ink bg-surface hover:bg-ink hover:text-surface transition text-xs sm:text-sm font-medium text-ink cursor-pointer">
-          <span>שמורים</span>
+        <button id="openSavedBtn" type="button" aria-label="פתח בריפים שמורים"
+          class="ui-btn inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-ink bg-surface hover:bg-ink hover:text-surface text-xs sm:text-sm font-medium text-ink cursor-pointer">
+          <span>בריפים שמורים</span>
           <span id="savedCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full bg-accent text-white font-mono text-[11px] font-medium">0</span>
         </button>
       </div>
-    </div>
-  </div>
+    </nav>
+  </header>
 
   <!-- Main Content Wrapper -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-10 sm:py-14">
+  <main id="main-content" class="flex-1 w-full">
 
-    <!-- Editorial Header & Primary Action -->
-    <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-hairline">
-      <div class="max-w-xl">
-        <h1 class="font-hand text-3xl sm:text-5xl tracking-wide text-ink leading-[1.25]">
-          רולטה - אתגר המיתוג הגדול
-        </h1>
-        <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed font-normal">
-          הגרלת בריפים קוהרנטיים לעיצוב לוגו וזהות מותגית: בחרו שם מותג מותאם לתחום, הגדירו את אישיות ואסתטיקת המותג וייצאו ספסימן מוכן לעבודה.
-        </p>
-      </div>
+    <!-- HERO SECTION: Alone on the first screen, equal container edges -->
+    <section id="hero-section" data-enter aria-label="פתיח ומחולל ראשי"
+      class="min-h-[calc(100vh-4rem)] flex items-center border-b border-hairline py-12 sm:py-16">
+      <div class="max-w-6xl w-full mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-      <!-- Roll All CTA & Shortcut Hint -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-        <button id="unlockAllBtn" type="button"
-          class="hidden px-6 py-4 rounded-xl border border-hairline bg-surface hover:border-ink text-xs sm:text-sm font-medium text-muted hover:text-ink transition cursor-pointer">
-          שחרר נעילות
-        </button>
+          <!-- Hero Copy & Primary Action (7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+            <h1 class="font-hand text-3xl sm:text-5xl lg:text-6xl tracking-wide text-ink leading-[1.22]">
+              מחולל בריפים לעיצוב לוגו וזהות מותגית
+            </h1>
 
-        <button id="rollAllBtn" type="button"
-          class="group relative inline-flex items-center justify-center gap-3.5 px-8 py-4 rounded-xl bg-ink text-surface hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer">
-          <svg id="mainRollIcon" class="w-5 h-5 text-accent transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="18" height="18" rx="4" />
-            <circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none" />
-            <circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none" />
-            <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
-            <circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none" />
-            <circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none" />
-          </svg>
-          <span class="font-medium text-sm sm:text-base">גלגל הכל</span>
-          <kbd class="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-surface/15 text-surface/80 font-mono text-[11px]">
-            Space
-          </kbd>
-        </button>
-      </div>
-    </header>
-
-    <!-- STAGE 01: Brand Name & Sector -->
-    <section aria-label="שלב 01: שם המותג" class="mt-10">
-      <div class="rounded-2xl border border-hairline bg-surface p-6 sm:p-8 transition-colors">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-hairline">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-mono text-xs font-medium text-accent">01</span>
-              <span class="text-xs font-medium text-muted">/ שם המותג</span>
-              <span id="nameContextBadge" class="text-xs text-muted bg-canvas border border-hairline px-2.5 py-0.5 rounded-full">
-                מותאם לתחום העיסוק
-              </span>
-            </div>
-            <h2 class="font-hand text-xl sm:text-2xl tracking-wide text-ink mt-1.5">
-              שם המותג והתחום העסקי
-            </h2>
-            <p class="text-xs sm:text-sm text-muted mt-1">
-              שם מותג ממוקד אחד המוגרל בהתאמה לתחום העיסוק לצורך עיצוב הלוגו.
+            <p class="font-subheading text-base sm:text-lg text-muted leading-relaxed max-w-xl font-normal">
+              כלי עבודה למעצבי מותג וסטודיואים: הגרילו שם מותג מותאם לתחום, קהל יעד, אישיות ופלטת צבעים הרמונית — והורידו ספסימן מוכן ללוח ההשראה.
             </p>
-          </div>
 
-          <div class="flex items-center gap-2.5 shrink-0">
-            <button id="lockNameBtn" type="button"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-hairline bg-canvas hover:border-ink text-xs sm:text-sm font-medium text-ink transition cursor-pointer">
-              <span id="lockNameIcon">🔓</span>
-              <span id="lockNameLabel">נעל שם</span>
-            </button>
+            <!-- At most two hero actions (verb + object) -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+              <button id="rollAllBtn" type="button"
+                class="ui-btn group inline-flex items-center justify-center gap-3.5 px-8 py-4 rounded-xl bg-ink text-surface hover:opacity-95 text-sm sm:text-base font-medium cursor-pointer">
+                <svg id="mainRollIcon" class="w-5 h-5 text-accent transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="4" />
+                  <circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none" />
+                  <circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none" />
+                  <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
+                  <circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none" />
+                  <circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none" />
+                </svg>
+                <span>הגרל בריף חדש</span>
+                <kbd class="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-surface/15 text-surface/80 font-mono text-[11px]">
+                  Space
+                </kbd>
+              </button>
 
-            <button id="refreshNamesBtn" type="button"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-hairline bg-surface hover:border-ink text-xs sm:text-sm font-medium text-ink transition active:scale-95 cursor-pointer">
-              <span>הגרל שם חדש</span>
-              <span>↻</span>
-            </button>
-          </div>
-        </div>
+              <a href="#stage-01"
+                class="ui-btn inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-hairline bg-surface hover:border-ink text-sm sm:text-base font-medium text-ink">
+                <span>ערוך פרמטרים</span>
+                <span aria-hidden="true">↓</span>
+              </a>
 
-        <!-- Single Focused Brand Name Display -->
-        <div id="singleBrandNameCard" class="mt-6">
-          <!-- Single brand name card injected dynamically -->
-        </div>
-      </div>
-    </section>
-
-    <!-- STAGE 02: Brand Personality & Aesthetics -->
-    <section aria-label="שלב 02: אישיות ואסתטיקת המותג" class="mt-12">
-      <div class="flex items-center gap-2.5 mb-4">
-        <span class="font-mono text-xs font-medium text-accent">02</span>
-        <h2 class="font-hand text-lg sm:text-xl tracking-wide text-ink">אישיות ואסתטיקת המותג</h2>
-        <span class="hidden sm:inline-block text-xs text-muted">— תחום, קהל יעד, אישיות ופלטת צבעים</span>
-      </div>
-
-      <div id="personalityCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        <!-- 4 Personality & Aesthetic Cards rendered dynamically -->
-      </div>
-    </section>
-
-    <!-- Live Brand Brief Synthesis Card -->
-    <section aria-label="סיכום הבריף" class="mt-12">
-      <div class="rounded-2xl border border-ink bg-surface p-6 sm:p-8 lg:p-10 relative overflow-hidden transition-colors">
-        <div class="absolute top-0 right-0 left-0 h-1 flex" id="briefTopColorBar"></div>
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-hairline">
-          <div>
-            <span class="font-mono text-[11px] uppercase tracking-widest text-muted">BRIEF // SYNTHESIS</span>
-            <h2 class="font-hand text-xl sm:text-2xl tracking-wide text-ink mt-1">הבריף המלא שלך</h2>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button id="downloadSpecimenBtn" type="button"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-ink bg-surface hover:bg-ink hover:text-surface text-xs sm:text-sm font-medium text-ink transition cursor-pointer">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>הורד ספסימן PNG</span>
-            </button>
-
-            <button id="copyBriefBtn" type="button"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-hairline bg-canvas hover:border-ink text-xs sm:text-sm font-medium text-ink transition cursor-pointer">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                <rect x="9" y="9" width="13" height="13" rx="2" />
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-              </svg>
-              <span>העתק בריף</span>
-            </button>
-
-            <button id="saveBriefBtn" type="button"
-              class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-ink text-surface hover:opacity-90 text-xs sm:text-sm font-medium transition cursor-pointer">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-              </svg>
-              <span>שמור למועדפים</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Narrative Brief Paragraph -->
-        <p id="briefSummaryText" class="mt-6 text-base sm:text-lg lg:text-xl leading-relaxed text-ink font-normal">
-          <!-- Dynamically generated Hebrew brief sentence -->
-        </p>
-
-        <!-- Active Color Strip Preview -->
-        <div class="mt-6 pt-5 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <span class="text-xs text-muted">פלטת המותג:</span>
-            <div id="briefPaletteStrip" class="flex items-center gap-1.5 flex-wrap">
-              <!-- Color pills injected here -->
+              <button id="unlockAllBtn" type="button"
+                class="ui-btn hidden px-5 py-4 rounded-xl border border-hairline bg-surface hover:border-ink text-xs sm:text-sm font-medium text-muted hover:text-ink cursor-pointer">
+                שחרר נעילות
+              </button>
             </div>
           </div>
-          <div class="text-xs text-muted">
-            טיפ: לחצו על כל גוון להעתקת קוד ה-HEX שלו.
+
+          <!-- Live App Frame Preview on First Screen (5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-ink bg-surface p-6 sm:p-7 shadow-xs relative overflow-hidden">
+              <div class="absolute top-0 right-0 left-0 h-1.5 flex" id="heroTopColorBar"></div>
+              <div class="flex items-center justify-end pb-4 border-b border-hairline">
+                <span id="heroSectorTag" class="text-xs font-medium text-ink bg-canvas border border-hairline px-2.5 py-1 rounded-full">
+                  תחום פעיל
+                </span>
+              </div>
+
+              <div class="mt-5 space-y-2">
+                <div class="font-subheading text-xs font-medium text-muted">שם המותג הנוכחי</div>
+                <div id="heroLiveBrandName" class="font-hand text-2xl sm:text-3xl tracking-wide text-ink leading-snug">
+                  תלם / TELEM
+                </div>
+                <p id="heroLiveVibe" class="font-subheading text-xs sm:text-sm text-muted leading-relaxed">
+                  אישיות מותג ופלטת 5 גוונים מוכנים לעבודה.
+                </p>
+              </div>
+
+              <div id="heroPalettePreview" class="mt-5 pt-4 border-t border-hairline grid grid-cols-5 gap-2">
+                <!-- Live 5-color strip injected here -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 01: Brand Name & Sector (One section per screen) -->
+    <section id="stage-01" aria-label="שלב 01: שם המותג והתחום העסקי"
+      class="min-h-[85vh] flex items-center border-b border-hairline py-16 sm:py-24">
+      <div class="max-w-6xl w-full mx-auto px-4 sm:px-8">
+        <div class="rounded-2xl border border-hairline bg-surface p-6 sm:p-10 transition-colors">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-hairline">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="nameContextBadge" class="text-xs text-muted bg-canvas border border-hairline px-2.5 py-0.5 rounded-full">
+                  מותאם לתחום העיסוק
+                </span>
+              </div>
+              <h2 class="font-hand text-2xl sm:text-3xl tracking-wide text-ink mt-2">
+                שם המותג והתחום העסקי
+              </h2>
+              <p class="font-subheading text-xs sm:text-sm text-muted mt-1">
+                שם מותג דו-לשוני המורכב ממאגר שורשים ותבניות מותאמות לתחום לצורך עיצוב הלוגו.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button id="lockNameBtn" type="button"
+                class="ui-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-hairline bg-canvas hover:border-ink text-xs sm:text-sm font-medium text-ink cursor-pointer">
+                <span id="lockNameIcon" aria-hidden="true">🔓</span>
+                <span id="lockNameLabel">נעל שם</span>
+              </button>
+
+              <button id="refreshNamesBtn" type="button"
+                class="ui-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-hairline bg-surface hover:border-ink text-xs sm:text-sm font-medium text-ink cursor-pointer">
+                <span>הגרל שם חדש</span>
+                <span aria-hidden="true">↻</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Single Focused Brand Name Display -->
+          <div id="singleBrandNameCard" class="mt-6">
+            <!-- Single brand name card injected dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 02: Brand Personality & Aesthetics (One section per screen) -->
+    <section id="stage-02" aria-label="שלב 02: אישיות ואסתטיקת המותג"
+      class="min-h-[90vh] flex items-center border-b border-hairline py-16 sm:py-24">
+      <div class="max-w-6xl w-full mx-auto px-4 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div>
+            <h2 class="font-hand text-2xl sm:text-3xl tracking-wide text-ink">
+              אישיות ואסתטיקת המותג
+            </h2>
+          </div>
+          <p class="font-subheading text-xs sm:text-sm text-muted">
+            הגרילו או נעלו כל פרמטר בנפרד — תחום עיסוק, קהל יעד, אישיות ופלטת צבעים.
+          </p>
+        </div>
+
+        <div id="personalityCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <!-- 4 Personality & Aesthetic Cards rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 03: Live Brand Brief Synthesis & Specimen Export (One section per screen) -->
+    <section id="stage-03" aria-label="שלב 03: סיכום הבריף וייצוא ספסימן"
+      class="min-h-[85vh] flex items-center py-16 sm:py-24">
+      <div class="max-w-6xl w-full mx-auto px-4 sm:px-8">
+        <div class="rounded-2xl border border-ink bg-surface p-6 sm:p-10 lg:p-12 relative overflow-hidden transition-colors">
+          <div class="absolute top-0 right-0 left-0 h-1.5 flex" id="briefTopColorBar"></div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-hairline">
+            <div>
+              <h2 class="font-hand text-2xl sm:text-3xl tracking-wide text-ink">סיכום הבריף וייצוא ספסימן</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="downloadSpecimenBtn" type="button"
+                class="ui-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-ink bg-surface hover:bg-ink hover:text-surface text-xs sm:text-sm font-medium text-ink cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>הורד ספסימן PNG</span>
+              </button>
+
+              <button id="copyBriefBtn" type="button"
+                class="ui-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-hairline bg-canvas hover:border-ink text-xs sm:text-sm font-medium text-ink cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>העתק בריף</span>
+              </button>
+
+              <button id="saveBriefBtn" type="button"
+                class="ui-btn inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-ink text-surface hover:opacity-95 text-xs sm:text-sm font-medium cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+                <span>שמור בריף</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Narrative Brief Paragraph -->
+          <p id="briefSummaryText" class="mt-7 text-base sm:text-xl lg:text-2xl leading-relaxed text-ink font-normal">
+            <!-- Dynamically generated Hebrew brief sentence -->
+          </p>
+
+          <!-- Active Color Strip Preview -->
+          <div class="mt-8 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="text-xs text-muted">פלטת המותג:</span>
+              <div id="briefPaletteStrip" class="flex items-center gap-2 flex-wrap">
+                <!-- Color pills injected here -->
+              </div>
+            </div>
+            <div class="text-xs text-muted">
+              לחצו על כל גוון להעתקת קוד ה-HEX שלו.
+            </div>
           </div>
         </div>
       </div>
@@ -330,7 +455,7 @@
   </main>
 
   <!-- Minimalist Footer -->
-  <footer class="border-t border-hairline bg-surface/50 mt-14 py-6 transition-colors">
+  <footer class="border-t border-hairline bg-surface/60 py-8 transition-colors">
     <div class="max-w-6xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
       <div>רולטה — אתגר המיתוג הגדול · מחולל בריפים למעצבים וסטודיואים</div>
       <div>קיצור מקלדת: <kbd class="px-1.5 py-0.5 rounded border border-hairline bg-canvas font-mono text-ink">Space</kbd> להטלה</div>
@@ -343,11 +468,11 @@
     class="fixed top-0 left-0 bottom-0 w-full max-w-md bg-surface border-r border-hairline z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
     <div class="px-6 py-5 border-b border-hairline flex items-center justify-between">
       <div>
-        <h3 class="text-lg font-semibold text-ink">בריפים שמורים</h3>
-        <p class="text-xs text-muted mt-0.5">הרעיונות ששמרתם נשמרים בדפדפן</p>
+        <h3 class="font-subheading text-lg font-semibold text-ink">בריפים שמורים</h3>
+        <p class="font-subheading text-xs text-muted mt-0.5">הרעיונות ששמרתם נשמרים בדפדפן</p>
       </div>
-      <button id="closeSavedBtn" type="button"
-        class="w-8 h-8 rounded-full border border-hairline flex items-center justify-center hover:border-ink transition text-ink cursor-pointer">
+      <button id="closeSavedBtn" type="button" aria-label="סגור מגירת שמורים"
+        class="ui-btn w-11 h-11 rounded-full border border-hairline flex items-center justify-center hover:border-ink text-ink cursor-pointer">
         ✕
       </button>
     </div>
@@ -357,19 +482,19 @@
     </div>
 
     <div class="p-4 border-t border-hairline bg-canvas flex justify-between items-center">
-      <button id="clearAllSavedBtn" type="button" class="text-xs text-muted hover:text-red-500 transition hidden cursor-pointer">
+      <button id="clearAllSavedBtn" type="button" class="ui-btn px-3 text-xs text-muted hover:text-red-600 hidden cursor-pointer">
         מחק הכל
       </button>
-      <button id="closeSavedFooterBtn" type="button" class="mr-auto px-4 py-2 rounded-xl bg-ink text-surface text-xs font-medium cursor-pointer">
-        סגור
+      <button id="closeSavedFooterBtn" type="button" class="ui-btn mr-auto px-5 py-2.5 rounded-xl bg-ink text-surface text-xs font-medium cursor-pointer">
+        סגור חלונית
       </button>
     </div>
   </aside>
 
   <!-- Floating Toast Notification -->
-  <div id="toastNotification"
+  <div id="toastNotification" role="status" aria-live="polite"
     class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-    <div class="px-4 py-2.5 rounded-xl bg-ink text-surface text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
+    <div class="px-4 py-3 rounded-xl bg-ink text-surface text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
       <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
       <span id="toastMessage">הועתק ללוח</span>
     </div>
@@ -378,16 +503,10 @@
   <!-- Application Logic -->
   <script>
     /**
-     * Application State & Category Ordering
+     * Core Application State
      */
-    const ALL_CATEGORY_ORDER = [
-      'industry',
-      'audience',
-      'vibe',
-      'palette'
-    ];
-
-    const PERSONALITY_CATEGORIES = ['industry', 'audience', 'vibe', 'palette'];
+    const ALL_CATEGORY_ORDER = ['industry', 'audience', 'vibe', 'palette'];
+    const THEME_STORAGE_KEY = 'roulette_theme_mode_v1';
 
     const state = {
       darkMode: false,
@@ -395,158 +514,43 @@
       selectedName: '',
       currentBrandObj: null,
       nameLocked: false,
-      usedNamesHistory: new Set(),
-      usedRootsHistory: new Set(),
-      usedBriefSignatures: new Set(),
-      selections: {},
+      selections: {
+        industry: null,
+        audience: null,
+        vibe: null,
+        palette: null
+      },
       locked: {
         industry: false,
         audience: false,
         vibe: false,
         palette: false
       },
+      usedNamesHistory: new Set(),
+      usedBriefSignatures: new Set(),
       savedBriefs: []
     };
 
     /**
-     * Synthesized Tactile Roulette Wheel & UI Audio (Web Audio API)
-     */
-    let audioCtx = null;
-    let wheelRotationAngle = 0;
-
-    function spinBrandWheelLogo(degrees = 180) {
-      const wheelEl = document.getElementById('brandWheelLogo');
-      if (!wheelEl) return;
-      wheelRotationAngle += degrees;
-      wheelEl.style.transform = `rotate(${wheelRotationAngle}deg)`;
-    }
-
-    function playUiSound(mode = 'click') {
-      if (!state.soundEnabled) return;
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const now = audioCtx.currentTime;
-
-        if (mode === 'wheel') {
-          // Roulette wheel spinning ticks that decelerate smoothly + chime at end
-          const tickOffsets = [0, 0.04, 0.085, 0.14, 0.21, 0.30, 0.42];
-          tickOffsets.forEach((offset, idx) => {
-            const t = now + offset;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(340 + idx * 45, t);
-            osc.frequency.exponentialRampToValueAtTime(110, t + 0.032);
-            gain.gain.setValueAtTime(0.09, t);
-            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(t);
-            osc.stop(t + 0.04);
-          });
-
-          // Subtle landing chime
-          const chime = audioCtx.createOscillator();
-          const chimeGain = audioCtx.createGain();
-          chime.type = 'sine';
-          chime.frequency.setValueAtTime(660, now + 0.44);
-          chime.frequency.exponentialRampToValueAtTime(880, now + 0.56);
-          chimeGain.gain.setValueAtTime(0.06, now + 0.44);
-          chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
-          chime.connect(chimeGain);
-          chimeGain.connect(audioCtx.destination);
-          chime.start(now + 0.44);
-          chime.stop(now + 0.64);
-        } else if (mode === 'single') {
-          // Crisp single die / card flip sound
-          [0, 0.05].forEach((offset, idx) => {
-            const t = now + offset;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(260 + idx * 140, t);
-            osc.frequency.exponentialRampToValueAtTime(95, t + 0.045);
-            gain.gain.setValueAtTime(0.085, t);
-            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(t);
-            osc.stop(t + 0.055);
-          });
-        } else if (mode === 'lock') {
-          // Mechanical lock / unlock click
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(240, now + 0.045);
-          gain.gain.setValueAtTime(0.075, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.055);
-        } else if (mode === 'success') {
-          // Pleasant two-note confirmation chime (save / download / copy)
-          [523.25, 659.25].forEach((freq, idx) => {
-            const t = now + idx * 0.065;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, t);
-            gain.gain.setValueAtTime(0.065, t);
-            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(t);
-            osc.stop(t + 0.15);
-          });
-        } else {
-          // Subtle tactile button tap
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(420, now);
-          osc.frequency.exponentialRampToValueAtTime(180, now + 0.03);
-          gain.gain.setValueAtTime(0.055, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.04);
-        }
-      } catch (e) {
-        // Audio is optional; fail silently
-      }
-    }
-
-    function playDiceSound(single = false) {
-      playUiSound(single ? 'single' : 'wheel');
-    }
-
-    /**
      * Theme Management (Light / Dark Mode)
      */
-    const THEME_STORAGE_KEY = 'roulette_theme_mode_v1';
-
     function applyTheme(isDark) {
       state.darkMode = Boolean(isDark);
       const htmlEl = document.documentElement;
       const themeIcon = document.getElementById('themeIcon');
       const themeLabel = document.getElementById('themeLabel');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
 
       if (state.darkMode) {
         htmlEl.classList.add('dark');
         if (themeIcon) themeIcon.textContent = '☀️';
         if (themeLabel) themeLabel.textContent = 'מצב בהיר';
+        if (metaTheme) metaTheme.setAttribute('content', '#0E0E0E');
       } else {
         htmlEl.classList.remove('dark');
         if (themeIcon) themeIcon.textContent = '🌙';
         if (themeLabel) themeLabel.textContent = 'מצב כהה';
+        if (metaTheme) metaTheme.setAttribute('content', '#F8F8F6');
       }
 
       try {
@@ -563,7 +567,6 @@
       } catch (e) {
         saved = null;
       }
-
       if (saved === 'dark') {
         applyTheme(true);
       } else if (saved === 'light') {
@@ -575,720 +578,312 @@
     }
 
     /**
-     * Curated Brand Categories & 35 Diverse 5-Color Palettes (Including Pantone 2026 Aqua Splash)
+     * Web Audio API Synthesized Sound Effects (Roulette Wheel, Dice & UI Clicks)
      */
+    let audioCtx = null;
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playDiceSound(single = false) {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const ticks = single ? 3 : 9;
+      const now = ctx.currentTime;
+      for (let i = 0; i < ticks; i++) {
+        const delay = single ? i * 0.045 : Math.pow(i / ticks, 1.45) * 0.42;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520 + (i % 3) * 140, now + delay);
+        osc.frequency.exponentialRampToValueAtTime(140, now + delay + 0.035);
+
+        gain.gain.setValueAtTime(0.08, now + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.04);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + 0.042);
+      }
+    }
+
+    function playUiSound(type = 'click') {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      if (type === 'success') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880, now + 0.07);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      } else if (type === 'lock') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(640, now + 0.06);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.075);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(480, now);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.045);
+      }
+    }
+
+    let wheelRotationDeg = 0;
+    function spinBrandWheelLogo(deltaDeg = 270) {
+      const logoEl = document.getElementById('brandWheelLogo');
+      if (!logoEl) return;
+      wheelRotationDeg += deltaDeg;
+      logoEl.style.transform = `rotate(${wheelRotationDeg}deg)`;
+    }
+
+    /**
+     * Theme-to-Palette Mapping & 50 Curated Harmonious Palettes (Zero Violet/Lavender)
+     */
+    const THEME_TO_PALETTES = {
+      roast: ['espresso_terracotta', 'amber_roast', 'burgundy_cream', 'ochre_ink', 'tangerine_espresso', 'saffron_espresso', 'walnut_cream', 'vermilion_cream', 'cherry_pistachio'],
+      earth: ['clay_sand', 'olive_linen', 'terracotta_sand', 'ochre_ink', 'coral_sandstone', 'botanical_kelp', 'forest_butter', 'saffron_teal'],
+      arch: ['slate_brass', 'monochrome_rust', 'charcoal_sage', 'cobalt_concrete', 'bauhaus_primary', 'klein_ochre', 'mediterranean_cobalt', 'signal_orange_mono', 'glacier_slate', 'steel_amber'],
+      clinical: ['nordic_ice', 'silver_mineral', 'pantone_aqua_splash', 'glacier_slate', 'eucalyptus_mist', 'cobalt_concrete', 'acid_mint_ink'],
+      botanical: ['olive_linen', 'charcoal_sage', 'matcha_cream', 'pistachio_cocoa', 'botanical_kelp', 'eucalyptus_mist', 'forest_butter', 'pantone_aqua_splash', 'peach_royal'],
+      wellness: ['silver_mineral', 'olive_linen', 'terracotta_sand', 'nordic_ice', 'eucalyptus_mist', 'matcha_cream', 'pantone_aqua_splash', 'peach_royal', 'clay_sand'],
+      tech: ['cobalt_concrete', 'emerald_volt', 'navy_coral', 'cyber_lime_void', 'crimson_tangerine', 'midnight_gold', 'acid_mint_ink', 'klein_ochre', 'pantone_aqua_splash', 'signal_orange_mono'],
+      bakery: ['ochre_ink', 'amber_roast', 'burgundy_cream', 'blush_fig', 'clay_sand', 'tangerine_espresso', 'vermilion_cream', 'cherry_pistachio', 'walnut_cream', 'coral_sandstone']
+    };
+
     const BRAND_DATA = {
       industry: {
-        tag: 'SECTOR',
         label: 'תחום עיסוק',
         options: [
           {
             key: 'coffee',
-            title: 'בית קלייה וקפה ספיישלטי',
-            detail: 'קלייה ארטיזנלית מקומית של פולים חד-זניים, בר אספרסו ומכירת מארזים הביתה.',
-            compatibleAudiences: ['urban_creatives', 'local_neighbors', 'conscious_consumers'],
-            compatibleVibes: ['warm_craft', 'minimal_editorial', 'bold_urban']
+            title: 'בית קלייה ובר אספרסו',
+            detail: 'קליית קפה ספיישלטי במנות קטנות, חליטות פילטר ואירוח יומיומי.',
+            compatibleAudiences: ['design_lovers', 'urban_creatives', 'conscious_consumers', 'local_community'],
+            compatibleVibes: ['warm_craft', 'minimal_editorial', 'nostalgic_modern', 'quiet_luxury']
           },
           {
             key: 'architecture',
             title: 'סטודיו לאדריכלות ועיצוב פנים',
-            detail: 'תכנון חללי מגורים, מסחר ושימור מבנים בדגש על חומריות טבעית ואור.',
-            compatibleAudiences: ['design_lovers', 'affluent_homeowners', 'business_founders'],
-            compatibleVibes: ['minimal_editorial', 'quiet_luxury', 'warm_craft']
+            detail: 'תכנון חללי מגורים, מסחר וגלריות תוך דגש על אור טבעי וחומריות גולמית.',
+            compatibleAudiences: ['design_lovers', 'affluent_minimalists', 'founders_execs', 'urban_creatives'],
+            compatibleVibes: ['minimal_editorial', 'quiet_luxury', 'warm_craft', 'clean_clinical']
           },
           {
             key: 'cosmetics',
-            title: 'מותג טיפוח ודרמו-קוסמטיקה',
-            detail: 'פורמולות נקיות מבוססות רכיבים פעילים ותמציות בוטניות באריזות למילוי חוזר.',
-            compatibleAudiences: ['conscious_consumers', 'wellness_seekers', 'design_lovers'],
-            compatibleVibes: ['clean_clinical', 'quiet_luxury', 'warm_craft']
+            title: 'מותג טיפוח וקוסמטיקה בוטנית',
+            detail: 'פורמולות נקיות מבוססות צמחי מרפא ומינרלים באריזות רב-פעמיות.',
+            compatibleAudiences: ['conscious_consumers', 'wellness_seekers', 'affluent_minimalists', 'design_lovers'],
+            compatibleVibes: ['calm_organic', 'quiet_luxury', 'clean_clinical', 'minimal_editorial']
           },
           {
             key: 'fintech',
-            title: 'פלטפורמת פינטק וניהול פיננסי',
-            detail: 'אפליקציה חכמה לניהול תזרים, חיסכון והשקעות שקופות לעצמאיים וצעירים.',
-            compatibleAudiences: ['young_professionals', 'business_founders', 'urban_creatives'],
-            compatibleVibes: ['smart_tech', 'minimal_editorial', 'bold_urban']
+            title: 'פלטפורמת פינטק וניהול הון',
+            detail: 'מערכת חכמה לניהול תזרים, תשלומים והשקעות עבור עסקים ויוצרים עצמאיים.',
+            compatibleAudiences: ['founders_execs', 'tech_early_adopters', 'urban_creatives', 'affluent_minimalists'],
+            compatibleVibes: ['smart_tech', 'clean_clinical', 'minimal_editorial', 'bold_urban']
           },
           {
             key: 'bakery',
-            title: 'מאפיית בוטיק ופטיסרי',
-            detail: 'לחמי מחמצת ארוכי התפחה, מאפי חמאה טריים ומוצרי מעדנייה עונתיים.',
-            compatibleAudiences: ['local_neighbors', 'conscious_consumers', 'design_lovers'],
-            compatibleVibes: ['warm_craft', 'nostalgic_modern', 'quiet_luxury']
+            title: 'מאפיית בוטיק ופטיסרי ארטיזנלי',
+            detail: 'לחמי מחמצת בהתפחה איטית, מאפי בוקר חמים וקמחים ממקורות מקומיים.',
+            compatibleAudiences: ['local_community', 'conscious_consumers', 'design_lovers', 'urban_creatives'],
+            compatibleVibes: ['warm_craft', 'nostalgic_modern', 'calm_organic', 'minimal_editorial']
           },
           {
             key: 'wellness',
-            title: 'סטודיו לתנועה, פילאטיס ו-Wellness',
-            detail: 'מרחב עירוני לאימון גופני מדויק, נשימה, מיינדפולנס ואיזון יומיומי.',
-            compatibleAudiences: ['wellness_seekers', 'young_professionals', 'urban_creatives'],
-            compatibleVibes: ['calm_organic', 'clean_clinical', 'minimal_editorial']
+            title: 'מרחב וולנס, תנועה ופילאטיס',
+            detail: 'סטודיו לאימון מודע, נשימה, שיקום והתאוששות בסביבה שקטה ומוארת.',
+            compatibleAudiences: ['wellness_seekers', 'conscious_consumers', 'affluent_minimalists', 'local_community'],
+            compatibleVibes: ['calm_organic', 'minimal_editorial', 'quiet_luxury', 'clean_clinical']
           }
         ]
       },
       audience: {
-        tag: 'AUDIENCE',
         label: 'קהל יעד',
         options: [
-          {
-            key: 'urban_creatives',
-            title: 'יוצרים, מעצבים ואנשי תרבות עירוניים',
-            detail: 'גילאי 24–40, רגישים לאסתטיקה, לטיפוגרפיה ולסיפור האותנטי שמאחורי המותג.'
-          },
-          {
-            key: 'conscious_consumers',
-            title: 'צרכנים מודעים שוחרי איכות וקיימות',
-            detail: 'בוחרים בקפידה מוצרים מקומיים, שקופים ובעלי ערך אמיתי לאורך זמן.'
-          },
-          {
-            key: 'young_professionals',
-            title: 'צעירים קרייריסטים ועצמאיים',
-            detail: 'מחפשים פתרונות יעילים, ברורים ומעוצבים שמשתלבים בשגרה הדינמית שלהם.'
-          },
-          {
-            key: 'design_lovers',
-            title: 'חובבי עיצוב, אירוח וקולינריה עילית',
-            detail: 'מעריכים ירידה לפרטים, חומריות מוקפדת וחוויית לקוח שלמה.'
-          },
-          {
-            key: 'wellness_seekers',
-            title: 'קהל המחפש איזון, רוגע ובריאות הוליסטית',
-            detail: 'שואפים להאט את הקצב העירוני ולהשקיע באיכות החיים ובגוף.'
-          },
-          {
-            key: 'local_neighbors',
-            title: 'קהילה שכונתית ומשפחות צעירות',
-            detail: 'מחפשים בית חם, נגיש ומוכר לחזור אליו מדי יום בשכונה.'
-          },
-          {
-            key: 'affluent_homeowners',
-            title: 'בעלי בתים ויזמים פרטיים',
-            detail: 'מחפשים שותפים מקצועיים, אמינים ובעלי חתימה עיצובית על-זמנית.'
-          },
-          {
-            key: 'business_founders',
-            title: 'מייסדי סטארטאפים ובעלי עסקים צומחים',
-            detail: 'זקוקים לכלים חכמים, בהירות וביטחון בקבלת החלטות.'
-          }
+          { key: 'design_lovers', title: 'חובבי עיצוב, אסתטיקה ואדריכלות', detail: 'קהל בעל עין חדה לפרטים, טיפוגרפיה מוקפדת ואיכות חומר.' },
+          { key: 'urban_creatives', title: 'יוצרים, מעצבים ואנשי תרבות אורבניים', detail: 'מחפשים מותגים עצמאיים עם אמירה מקורית וחיבור לקהילה המקומית.' },
+          { key: 'conscious_consumers', title: 'צרכנים מודעים ושוחרי קיימות', detail: 'מעריכים שקיפות מלאה, ייצור אתי וחומרי גלם טבעיים.' },
+          { key: 'affluent_minimalists', title: 'קהל פרימיום המחפש יוקרה שקטה', detail: 'מעדיפים איכות על-זמנית ודיוק מאופק על פני רעש שיווקי.' },
+          { key: 'founders_execs', title: 'יזמים, מנהלים ובעלי עסקים צומחים', detail: 'זקוקים לפתרונות אמינים, מהירים ובהירים שחוסכים זמן.' },
+          { key: 'wellness_seekers', title: 'שוחרי איזון, בריאות ואורח חיים מודע', detail: 'משקיעים בשגרה מיטיבה, רוגע ואיכות חיים יומיומית.' },
+          { key: 'tech_early_adopters', title: 'מאמצים מוקדמים של טכנולוגיה וחדשנות', detail: 'מתחברים לממשקים נקיים, חשיבה מתקדמת וחוויית משתמש חדה.' },
+          { key: 'local_community', title: 'קהילה שכונתית ומשפחות צעירות', detail: 'מחפשים מקום חם, מזמין ואמין כחלק משגרת היום-יום.' }
         ]
       },
       vibe: {
-        tag: 'PERSONALITY',
-        label: 'אישיות וטון המותג',
+        label: 'אישיות וטון',
         options: [
-          {
-            key: 'minimal_editorial',
-            title: 'מינימליסטי, אדיטוריאלי ומדויק',
-            detail: 'שפה נקייה ומאופקת שנותנת מקום לחומר, לפרופורציות ולתוכן לדבר בעד עצמם.'
-          },
-          {
-            key: 'warm_craft',
-            title: 'חם, ארטיזנלי ואנושי',
-            detail: 'תחושה של עבודת יד, קרבה, אותנטיות ותשומת לב אישית לכל פרט.'
-          },
-          {
-            key: 'quiet_luxury',
-            title: 'יוקרה שקטה ועל-זמנית',
-            detail: 'אלגנטיות מאופקת ללא רעש מיותר, עם נוכחות בוגרת ובטוחה.'
-          },
-          {
-            key: 'bold_urban',
-            title: 'נועז, אורבני ועכשווי',
-            detail: 'אנרגיה גבוהה, ניגודיות חדה ושפה גרפית שמושכת תשומת לב ברחוב.'
-          },
-          {
-            key: 'clean_clinical',
-            title: 'נקי, שקוף ומבוסס מדע',
-            detail: 'אמינות גבוהה, סדר מופתי ובהירות מוחלטת בכל נקודת מפגש.'
-          },
-          {
-            key: 'smart_tech',
-            title: 'חכם, ידידותי ונגיש',
-            detail: 'הופך נושאים מורכבים לפשוטים, ברורים ונעימים לשימוש יומיומי.'
-          },
-          {
-            key: 'calm_organic',
-            title: 'רגוע, אורגני ומאוזן',
-            detail: 'קצב נינוח, זרימה טבעית ותחושת שלווה וביטחון.'
-          },
-          {
-            key: 'nostalgic_modern',
-            title: 'נוסטלגי עם טוויסט עכשווי',
-            detail: 'קריצה למסורת קלאסית בשילוב פרשנות גרפית רעננה ומודרנית.'
-          }
+          { key: 'quiet_luxury', title: 'יוקרה שקטה ומאופקת', detail: 'איפוק אלגנטי, מרווחים נדיבים, דיוק טיפוגרפי וביטחון עצמי שקט.' },
+          { key: 'warm_craft', title: 'חם, אנושי וארטיזנלי', detail: 'תחושת עבודת יד, אותנטיות, חומריות כנה וקירבה אנושית.' },
+          { key: 'minimal_editorial', title: 'מינימליסטי ואדיטוריאלי', detail: 'מבנה גריד נקי בהשראת מגזיני עיצוב, ניגודיות חדה ובהירות.' },
+          { key: 'calm_organic', title: 'שליו, טבעי והרמוני', detail: 'קצב איטי, גוונים רכים, נשימה וחיבור לטבע ולחומר.' },
+          { key: 'bold_urban', title: 'נועז, אורבני ובעל נוכחות', detail: 'אמירה גרפית ברורה, קצב עכשווי ואנרגיה גבוהה.' },
+          { key: 'clean_clinical', title: 'מדויק, נקי ומבוסס-אמון', detail: 'סדר מופתי, שקיפות, מקצועיות ואסתטיקה מדעית-מודרנית.' },
+          { key: 'nostalgic_modern', title: 'נוסטלגי עם פרשנות עכשווית', detail: 'קריצה חכמה למסורת ולמורשת מקומית בשפה גרפית רעננה.' },
+          { key: 'smart_tech', title: 'חדשני, חד וזורם', detail: 'דיוק גיאומטרי, קלילות דיגיטלית ותחושת קדמה נגישה.' }
         ]
       },
       palette: {
-        tag: 'PALETTE',
         label: 'פלטת צבעים',
         options: [
-          { key: 'clay_sand', detail: 'חמימות טבעית של חימר, חול מדברי, זית ושמנת רכה.', colors: ['#2C241E', '#B86B4B', '#D9C5B2', '#5F6F52', '#F6F1EA'] },
-          { key: 'espresso_terracotta', detail: 'עומק של אספרסו כהה, טרקוטה חמה, קרמל ושמנת.', colors: ['#1F1612', '#C2593F', '#D49A6A', '#E7D8C9', '#FAF6F0'] },
-          { key: 'ochre_ink', detail: 'אוכרה זהובה וחרדל חם לצד שחור דיו ונייר טבעי.', colors: ['#181715', '#D4942A', '#E6B85C', '#8C5A32', '#F5EFE2'] },
-          { key: 'monochrome_rust', detail: 'גרפיט אדריכלי, בטון חשוף והדגשה של חלודה חמה.', colors: ['#1A1A19', '#4A4946', '#9E9B95', '#B84A27', '#F2F0EC'] },
-          { key: 'olive_linen', detail: 'ירוק עלה זית, מרווה ופשתן טבעי בתחושה רגועה.', colors: ['#253024', '#60745B', '#A3B18A', '#DCD5C7', '#F7F5F0'] },
-          { key: 'amber_roast', detail: 'ענבר קלוי, קקאו עשיר, דבש וקרם וניל.', colors: ['#241712', '#7A3E26', '#C87D32', '#E5C39C', '#FBF7F2'] },
-          { key: 'burgundy_cream', detail: 'בורדו יין עמוק, שזיף כהה וקרם קלאסי.', colors: ['#2B121A', '#6E2135', '#B56576', '#E5D1D0', '#FAF5F4'] },
-          { key: 'slate_brass', detail: 'צפחה כהה, אפור פחם ופליז מוברש יוקרתי.', colors: ['#181C20', '#38414A', '#8D99AE', '#C59B48', '#F4F3EF'] },
-          { key: 'charcoal_sage', detail: 'פחם מאוזן עם ירוק מרווה מעושן ואבן בהירה.', colors: ['#222624', '#52635A', '#8FA395', '#D6DDD8', '#F6F7F5'] },
-          { key: 'cobalt_concrete', detail: 'כחול קובלט חד, אפור בטון ולבן שלג נקי.', colors: ['#0F172A', '#1D4ED8', '#64748B', '#E2E8F0', '#FFFFFF'] },
-          { key: 'lavender_mineral', detail: 'לבנדר מאובק, אבן מינרלית כסופה ולבן פנינה.', colors: ['#27233A', '#7C6F9B', '#B8B0CC', '#DFDCE6', '#F8F7FA'] },
-          { key: 'blush_fig', detail: 'תאנה מעושנת, ורוד פודרה וחול חם.', colors: ['#331E28', '#8C4A63', '#D99B9E', '#EAD4CE', '#FBF6F4'] },
-          { key: 'plum_sand', detail: 'שזיף עמוק, חימר רך ובז׳ טבעי.', colors: ['#2A1A2E', '#6B3E6E', '#B88B9E', '#E3D3C8', '#F9F5F1'] },
-          { key: 'nordic_ice', detail: 'תכלת קרחוני, נייבי עמוק ואפור בהיר קריר.', colors: ['#102538', '#3B6E8C', '#8FB8CA', '#DCE8EE', '#F7FAFC'] },
-          { key: 'emerald_volt', detail: 'ירוק אזמרגד עמוק עם הדגשה חשמלית רעננה.', colors: ['#0B2822', '#15614F', '#2BB673', '#B8F2C6', '#F3FAF6'] },
-          { key: 'indigo_coral', detail: 'אינדיגו לילי עמוק עם אלמוג חי ותכלת רך.', colors: ['#181836', '#3B3B7A', '#F26444', '#A5B4FC', '#F7F7FC'] },
-          { key: 'cyber_lime_void', detail: 'שחור חלל, סגול כהה וליים ניאון נועז.', colors: ['#0D0D12', '#262338', '#C6F432', '#7C6AE6', '#F4F5F7'] },
-          { key: 'lemon_ultramarine', detail: 'אולטרמרין עז עם צהוב לימון סיציליאני ושמנת.', colors: ['#111E42', '#1E40AF', '#FACC15', '#93C5FD', '#FEFCE8'] },
-          { key: 'saffron_teal', detail: 'טורקיז עמוק, זעפרן חם וטרקוטה עשירה.', colors: ['#0F3438', '#1D6F72', '#F59E0B', '#D95D39', '#FAF6EE'] },
-          { key: 'magenta_tangerine', detail: 'מג׳נטה חשמלית, מנדרינה עזה ודיו כהה.', colors: ['#1A1021', '#D91E63', '#FF6B2B', '#F9A8D4', '#FFF7F5'] },
-          { key: 'peach_royal', detail: 'כחול רויאל עמוק עם אפרסק-שמש רך ושמנת.', colors: ['#14214D', '#2948B8', '#FF9E7D', '#FFD6C4', '#FFF9F6'] },
-          { key: 'klein_ochre', detail: 'כחול קליין אייקוני לצד אוכרה חמה ואבן.', colors: ['#0E172E', '#002FA7', '#D98A2B', '#CBD5E1', '#F8F7F4'] },
-          { key: 'bauhaus_primary', detail: 'מחווה מודרניסטית של אדום, כחול, צהוב ושחור דיו.', colors: ['#141413', '#D62828', '#1D4ED8', '#F4B400', '#F7F5EE'] },
-          { key: 'matcha_lilac', detail: 'ירוק מאצ׳ה חי עם לילך רך וקרם בהיר.', colors: ['#1E2E1D', '#65A30D', '#C084FC', '#E9D5FF', '#F8FAF5'] },
-          { key: 'hyper_violet_gold', detail: 'סגול אולטרה עמוק עם זהב חם ולבן נקי.', colors: ['#170E2E', '#5B21B6', '#F59E0B', '#DDD6FE', '#FAF8FF'] },
-          { key: 'cherry_pistachio', detail: 'אדום דובדבן עמוק בשילוב פיסטוק רענן ושמנת.', colors: ['#2B0E16', '#BE123C', '#93C47D', '#D9EAD3', '#FDF8F6'] },
-          { key: 'tangerine_espresso', detail: 'קפה אספרסו כהה עם כתום מנדרינה חי וחול.', colors: ['#1C130F', '#EA580C', '#FB923C', '#E7D5C7', '#FBF8F5'] },
-          { key: 'vermilion_cream', detail: 'אדום-כתום ורמיליון נועז עם קרם חם ופחם.', colors: ['#191817', '#E63926', '#F2845C', '#EAE0D2', '#FAF7F2'] },
-          { key: 'crimson_sky', detail: 'אדום ארגמן עשיר לצד תכלת שמיים בהיר ונייבי.', colors: ['#131C31', '#B91C1C', '#7DD3FC', '#E0F2FE', '#F8FAFC'] },
-          { key: 'pistachio_cocoa', detail: 'קקאו כהה, ירוק פיסטוק רך ונייר טבעי.', colors: ['#261B16', '#5C4033', '#8BB174', '#DCE7D1', '#F8F6F1'] },
-          { key: 'forest_butter', detail: 'ירוק יער עמוק עם צהוב חמאה רך ושמנת.', colors: ['#12261D', '#2D6A4F', '#FDE047', '#FEF9C3', '#F7F9F6'] },
-          { key: 'acid_mint_ink', detail: 'דיו שחור, מנטה חומצית ואפור קריר.', colors: ['#111315', '#2A3036', '#34D399', '#A7F3D0', '#F4F7F6'] },
-          { key: 'electric_orchid', detail: 'סחלב חשמלי, שזיף כהה ותכלת פסטלי.', colors: ['#1E122B', '#C026D3', '#F0ABFC', '#BAE6FD', '#FAF7FC'] },
-          { key: 'marigold_cobalt', detail: 'ציפורני חתול כתומות-זהובות לצד כחול קובלט.', colors: ['#101935', '#1E3A8A', '#F59E0B', '#FCD34D', '#FFFBEB'] },
-          { key: 'pantone_aqua_splash', detail: 'צבע השנה 2026 של פנטון Aqua Splash לצד נייבי עמוק, אלמוג ולבן פנינה.', colors: ['#142B3B', '#85CED1', '#E8836B', '#D5C3AA', '#FAF8F5'] }
+          { key: 'pantone_aqua_splash', detail: 'צבע השנה 2026 של פנטון (Aqua Splash) עם דיו עמוק וחול חם', colors: ['#85CED1', '#132A2E', '#F7F5F0', '#E06D53', '#CBE5E6'] },
+          { key: 'espresso_terracotta', detail: 'אספרסו קלוי, טרקוטה חמה ושמנת פשתן', colors: ['#231712', '#C65D3B', '#F5EFE6', '#D9A773', '#8C6D53'] },
+          { key: 'slate_brass', detail: 'צפחה אדריכלית, פליז מוברש ואבן גיר', colors: ['#1E242B', '#B8924A', '#F3F1EC', '#6E7781', '#D8D3C8'] },
+          { key: 'olive_linen', detail: 'עלי זית, פשתן טבעי וחימר בהיר', colors: ['#2F3A2B', '#7A8B69', '#F6F3EB', '#C8A98E', '#DCE0D2'] },
+          { key: 'cobalt_concrete', detail: 'כחול קובלט חד, בטון חשוף ולבן סטודיו', colors: ['#0F294A', '#1E56A0', '#F4F5F7', '#9AA3AD', '#D9E2EC'] },
+          { key: 'ochre_ink', detail: 'אוכרה זהובה, דיו פחם ונייר כותנה', colors: ['#191816', '#D48C2A', '#FAF6EE', '#9E5B24', '#E8DEC8'] },
+          { key: 'charcoal_sage', detail: 'פחם כהה, מרווה מעושנת ואבן חול', colors: ['#222524', '#7D9488', '#F2F0EA', '#B8B2A6', '#D5DDD8'] },
+          { key: 'burgundy_cream', detail: 'בורגונדי עמוק, שמנת רכה וזהב עתיק', colors: ['#3B141C', '#8C2D3D', '#FAF4EE', '#C99E67', '#E4D3C8'] },
+          { key: 'nordic_ice', detail: 'כחול קרחוני, אפור ערפל ולבן נקי', colors: ['#182936', '#6A93B0', '#F7FAFC', '#B9CBD9', '#E2ECF2'] },
+          { key: 'terracotta_sand', detail: 'חימר מדברי, חול רך ועץ אלון', colors: ['#3D261C', '#C96A4B', '#F8F2EA', '#DFB697', '#8F6A56'] },
+          { key: 'emerald_volt', detail: 'אמרלד עמוק, ירוק חשמלי וגרפיט', colors: ['#0D261E', '#1F7A5C', '#F2F7F4', '#7AE582', '#C7DDD3'] },
+          { key: 'navy_coral', detail: 'כחול נייבי עמוק, אלמוג חי ושמנת', colors: ['#111D35', '#E86A58', '#FBF7F4', '#4A6FA5', '#F2C6BE'] },
+          { key: 'silver_mineral', detail: 'מינרל כסוף, אקליפטוס בהיר ולבן פנינה', colors: ['#262B2C', '#8CA39E', '#F6F8F7', '#C5D1CE', '#E3E8E6'] },
+          { key: 'monochrome_rust', detail: 'מונוכרום פחם עם הדגש חלודה תעשייתי', colors: ['#141414', '#B84A27', '#F5F5F3', '#666666', '#E0DFDC'] },
+          { key: 'amber_roast', detail: 'ענבר קלוי, קרמל עמוק וחלב שיבולת', colors: ['#2A1A10', '#B5651D', '#F7F1E5', '#DCA262', '#8A5A36'] },
+          { key: 'clay_sand', detail: 'אדמת חימר, חול ים וסיד טבעי', colors: ['#382B24', '#A67B60', '#F7F3ED', '#D6C3B0', '#877365'] },
+          { key: 'blush_fig', detail: 'סומק מינרלי, תאנה כהה ושמנת', colors: ['#3B2328', '#C98A8B', '#FAF3F2', '#8C5259', '#EAD6D5'] },
+          { key: 'bauhaus_primary', detail: 'השראת באוהאוס: אדום ראשוני, צהוב, כחול ודיו', colors: ['#141414', '#D62828', '#F7F5F0', '#F77F00', '#1D4ED8'] },
+          { key: 'klein_ochre', detail: 'כחול קליין עז לצד אוכרה חמה ונייר', colors: ['#0B1D51', '#002FA7', '#F8F6F0', '#D99B26', '#D6DFEC'] },
+          { key: 'tangerine_espresso', detail: 'מנדרינה תוססת, אספרסו כהה ושמנת', colors: ['#211510', '#F26419', '#FAF5EE', '#F6AE2D', '#D9C5B2'] },
+          { key: 'saffron_teal', detail: 'זעפרן זהוב, טורקיז עמוק ואבן בהירה', colors: ['#133337', '#E09F3E', '#F7F5EE', '#2A6F77', '#E5D8BE'] },
+          { key: 'cherry_pistachio', detail: 'דובדבן עמוק, פיסטוק רך ושמנת', colors: ['#3D131D', '#93B88C', '#FAF6F0', '#A62639', '#D6E2D1'] },
+          { key: 'vermilion_cream', detail: 'ורמיליון אדיטוריאלי, פחם ושמנת חמה', colors: ['#1A1918', '#D9381E', '#F9F5EE', '#8C857B', '#E8DFD1'] },
+          { key: 'forest_butter', detail: 'יער אורנים עמוק, חמאה רכה וחימר', colors: ['#162B20', '#E8C568', '#F8F6EE', '#3B634C', '#C47D5E'] },
+          { key: 'matcha_cream', detail: 'מאצ׳ה טקסית, חלב שקדים ודיו כהה', colors: ['#1F291E', '#7FA063', '#F7F7F2', '#B7CE9E', '#DFE6D5'] },
+          { key: 'pistachio_cocoa', detail: 'פיסטוק קלוי, קקאו חם ונייר אורז', colors: ['#2E1F1B', '#8FB37D', '#F8F4EE', '#7A5244', '#D7E2CE'] },
+          { key: 'peach_royal', detail: 'אפרסק רך, כחול רויאל עמוק ושמנת', colors: ['#152542', '#F29E85', '#FBF6F3', '#3A5A8C', '#F7D6CA'] },
+          { key: 'lemon_ultramarine', detail: 'לימון בהיר, אולטרמרין ולבן נקי', colors: ['#12224A', '#E8D246', '#FAFAF7', '#294B9B', '#F2EBB8'] },
+          { key: 'crimson_sky', detail: 'ארגמן חד, כחול שמיים בהיר ואבן', colors: ['#1E242B', '#B81D33', '#F5F7F9', '#7FB3D5', '#DCE6ED'] },
+          { key: 'cyber_lime_void', detail: 'ליים דיגיטלי חד על רקע גרפיט כהה', colors: ['#111315', '#B8F230', '#F4F6F0', '#2E343B', '#DCE8C5'] },
+          { key: 'crimson_tangerine', detail: 'ארגמן אנרגטי, כתום הדרים ושמנת', colors: ['#261414', '#D92B3A', '#FAF5F2', '#F27405', '#F2CFC4'] },
+          { key: 'midnight_gold', detail: 'כחול חצות עמוק, זהב שמפניה ואפור', colors: ['#0F172A', '#D4AF37', '#F8F7F4', '#475569', '#EAE2C6'] },
+          { key: 'acid_mint_ink', detail: 'מנטה רעננה, דיו כהה ואפור קריר', colors: ['#131C1A', '#5CE1B8', '#F4F9F7', '#4B635D', '#CBEFE3'] },
+          { key: 'mediterranean_cobalt', detail: 'כחול ים-תיכוני, סיד לבן וטרקוטה', colors: ['#102A43', '#1D63B8', '#F9F8F4', '#D97254', '#D9E6F2'] },
+          { key: 'signal_orange_mono', detail: 'כתום סיגנל תעשייתי על מונוכרום נקי', colors: ['#161616', '#FF5722', '#F6F6F4', '#757575', '#E2E2DF'] },
+          { key: 'saffron_espresso', detail: 'זעפרן חם, אספרסו כהה וחול מדברי', colors: ['#221611', '#E59524', '#F8F3EA', '#7D4E38', '#EAD5B7'] },
+          { key: 'walnut_cream', detail: 'עץ אגוז, שמנת חמה וארד כהה', colors: ['#2B1E16', '#7A543E', '#F7F3EC', '#B89678', '#E2D7C8'] },
+          { key: 'coral_sandstone', detail: 'אלמוג רך, אבן חול וירוק מרווה', colors: ['#2E2925', '#E07A5F', '#F7F4EF', '#81B29A', '#E6DDD0'] },
+          { key: 'botanical_kelp', detail: 'אצות ים כהות, ירוק יער וחול בהיר', colors: ['#182620', '#3D6B58', '#F5F6F2', '#9BB3A5', '#DCE3DC'] },
+          { key: 'eucalyptus_mist', detail: 'אקליפטוס מעושן, ערפל בהיר ופחם', colors: ['#202927', '#6B8E85', '#F4F7F6', '#B5C9C3', '#DFEAE7'] },
+          { key: 'glacier_slate', detail: 'קרחון כחלחל, צפחה ולבן מינרלי', colors: ['#1B2631', '#5D8AA8', '#F5F8FA', '#A9C2D4', '#DFE8EE'] },
+          { key: 'steel_amber', detail: 'פלדה קרירה, ענבר חם ואפור בהיר', colors: ['#1F2429', '#D9822B', '#F4F5F6', '#6C7A89', '#E0E4E8'] },
+          { key: 'terracotta_olive', detail: 'טרקוטה ים-תיכונית, זית ושמנת', colors: ['#26291E', '#C45B3E', '#F7F4EC', '#6B7A4B', '#E3DEC9'] },
+          { key: 'ink_ochre_sand', detail: 'דיו שחור, אוכרה ואבן חול בהירה', colors: ['#141413', '#C98A2C', '#F7F4ED', '#8C7A65', '#E5DEC9'] },
+          { key: 'harbor_navy_ochre', detail: 'כחול נמל עמוק, חרדל זהוב ושמנת', colors: ['#132238', '#D99B26', '#F8F6F1', '#486581', '#E6DEC8'] },
+          { key: 'cedar_stone', detail: 'עץ ארז אדמדם, אבן אפורה וסיד', colors: ['#2D211B', '#9E4732', '#F5F4F0', '#8A8D8F', '#DCDAD3'] },
+          { key: 'verdigris_linen', detail: 'פטינת נחושת ירקרקה, פשתן ופחם', colors: ['#1C2624', '#4A8B7C', '#F7F5F0', '#B87352', '#D8E3DF'] },
+          { key: 'sunbaked_clay', detail: 'חימר שרוף בשמש, בז׳ חם ואספרסו', colors: ['#2B1D16', '#C26342', '#F8F2EA', '#D4B499', '#8A624A'] },
+          { key: 'nordic_pine', detail: 'אורן נורדי כהה, שלג רך ואפור אבן', colors: ['#14241E', '#2E5A4C', '#F6F7F5', '#8E9B97', '#DCE2DF'] },
+          { key: 'cobalt_sand', detail: 'כחול קובלט עמוק, חול זהוב ולבן', colors: ['#102347', '#2563EB', '#F9F8F4', '#D6B88D', '#DCE5F5'] }
         ]
       }
     };
 
     /**
-     * Multi-Layer Combinatorial Brand Name Engine per Industry
+     * Pick a non-repeating item from a pool using a history set
      */
-    const BRAND_NAME_BLUEPRINTS = {
-      coffee: {
-        roots: [
-          { he: 'תלם', en: 'TELEM', theme: 'earth', desc: 'קלייה מקומית בדגש על מקור הפולים וחקלאות בת-קיימא' },
-          { he: 'אדמה', en: 'ADAMA', theme: 'earth', desc: 'תערובות קפה עמוקות בהשראת קרקע וגידול מסורתי' },
-          { he: 'אורג׳ין', en: 'ORIGIN', theme: 'roast', desc: 'קפה חד-זני מוקפד בקלייה שבועית מדויקת' },
-          { he: 'שחר', en: 'SHAHAR', theme: 'roast', desc: 'בית קלייה שכונתי לקפה של בוקר ומאפים טריים' },
-          { he: 'גרגר', en: 'GARGER', theme: 'roast', desc: 'מיקרו-קלייה עירונית לפולי ערביקה נבחרים' },
-          { he: 'נחושת', en: 'NEHOSHET', theme: 'roast', desc: 'קלייה איטית בתופי נחושת באופי קלאסי ועשיר' },
-          { he: 'דרום', en: 'DAROM', theme: 'earth', desc: 'בית קפה ואספרסו בר עם אירוח חם ואופי מקומי' },
-          { he: 'אופק', en: 'OFEK', theme: 'roast', desc: 'מרחב קפה ועבודה שקט בלב העיר' },
-          { he: 'פול', en: 'POL', theme: 'roast', desc: 'קפה ספיישלטי טרי בהזמנה אישית ובחליטה ידנית' },
-          { he: 'מכתש', en: 'MACHTESH', theme: 'earth', desc: 'טחינה טרייה וחליטות קרות בעבודת יד' },
-          { he: 'קטיף', en: 'KATIF', theme: 'earth', desc: 'שיתוף פעולה ישיר עם מגדלי קפה קטנים בעולם' },
-          { he: 'ארומה', en: 'AROMA CRAFT', theme: 'roast', desc: 'בית קלייה ארטיזנלי עם דגש על פרופיל טעמים עשיר' },
-          { he: 'סיפון', en: 'SIPHON', theme: 'roast', desc: 'בר חליטות פילטר, V60 ואספרסו מדויק' },
-          { he: 'עמק', en: 'EMEK', theme: 'earth', desc: 'בית קלייה כפרי המשלב אירוח חם ומאפים מקומיים' },
-          { he: 'צור', en: 'TZUR', theme: 'earth', desc: 'קפה עירוני חד, נקי וחסר פשרות' },
-          { he: 'בראשית', en: 'BERESHIT', theme: 'earth', desc: 'קלייה איטית של פולים אורגניים בלבד' }
-        ],
-        nounsA: [
-          { he: 'פול', en: 'BEAN', theme: 'roast' },
-          { he: 'אבן', en: 'STONE', theme: 'earth' },
-          { he: 'עשן', en: 'SMOKE', theme: 'roast' },
-          { he: 'בוקר', en: 'MORNING', theme: 'earth' },
-          { he: 'נחושת', en: 'COPPER', theme: 'roast' },
-          { he: 'אדמה', en: 'EARTH', theme: 'earth' },
-          { he: 'שחר', en: 'DAWN', theme: 'roast' },
-          { he: 'מכתש', en: 'MORTAR', theme: 'earth' }
-        ],
-        nounsB: [
-          { he: 'מים', en: 'WATER', desc: 'התמקדות ביסודות הטהורים של חליטת קפה איכותית.' },
-          { he: 'חומר', en: 'CRAFT', desc: 'בית קלייה עירוני המשלב חומריות גולמית וקפה מדויק.' },
-          { he: 'קרם', en: 'CREMA', desc: 'קלייה עמוקה עם דגש על טקסטורה וארומה עשירה.' },
-          { he: 'עץ', en: 'WOOD', desc: 'חלל אירוח חם וטבעי עם בר קפה שכונתי.' },
-          { he: 'אור', en: 'LIGHT', desc: 'קלייה בהירה ופירותית לחובבי קפה ספיישלטי.' },
-          { he: 'אש', en: 'FIRE', desc: 'אמנות הקלייה המסורתית בחום מבוקר.' }
-        ],
-        prefixes: [
-          { he: 'בית הקלייה', en: 'ROASTERY', style: 'חותמת בית קלייה' },
-          { he: 'קפה', en: 'CAFE', style: 'לוגוטיפ אירוח' },
-          { he: 'קליית', en: 'ROAST', style: 'תווית קלייה' },
-          { he: 'מעבדת', en: 'LAB', style: 'טיפוגרפיה נקייה' },
-          { he: 'בר', en: 'BAR', style: 'לוגוטיפ עירוני' }
-        ],
-        suffixes: [
-          { he: 'קלייה', en: 'ROASTERS', style: 'לוגוטיפ עברי-לטיני' },
-          { he: 'אספרסו בר', en: 'ESPRESSO', style: 'לוגוטיפ עירוני' },
-          { he: 'קפה', en: 'COFFEE', style: 'מותג ספיישלטי' },
-          { he: 'ספיישלטי', en: 'SPECIALTY', style: 'תווית בוטיק' },
-          { he: 'בתי קלייה', en: 'ROASTING CO.', style: 'חותמת מסורתית' }
-        ],
-        morphemes: [
-          { he: 'קליאו', en: 'KALIO', theme: 'roast', desc: 'מותג קפה עכשווי עם קלייה מדויקת ומשלוחים הביתה.' },
-          { he: 'ארביקה לאב', en: 'ARABICA LAB', theme: 'roast', desc: 'מעבדה לפיתוח תערובות אספרסו וחליטות קרות.' },
-          { he: 'רוסטרי 9', en: 'ROASTERY 9', theme: 'earth', desc: 'בית קלייה אורבני בלב שכונת אמנים.' },
-          { he: 'בריו', en: 'BREWO', theme: 'roast', desc: 'ציוד חליטה מתקדם ופולים קלויים טריים.' }
-        ],
-        numbers: ['24', '08', '19', '36', '42', '03', '11', '74', '05']
-      },
-      architecture: {
-        roots: [
-          { he: 'קו', en: 'KAV', theme: 'arch', desc: 'תכנון חללי מגורים ומסחר בדגש על פרופורציה ואור' },
-          { he: 'מידה', en: 'MIDA', theme: 'arch', desc: 'סטודיו לאדריכלות פנים ופרטי נגרות בהתאמה אישית' },
-          { he: 'מרחב', en: 'MERHAV', theme: 'arch', desc: 'עיצוב סביבות עבודה ומרחבים ציבוריים אנושיים' },
-          { he: 'ציר', en: 'TZIR', theme: 'arch', desc: 'אדריכלות עכשווית המחברת בין פנים לחוץ' },
-          { he: 'אבן', en: 'EVEN', theme: 'earth', desc: 'שימור מבנים ובנייה מחומרים מקומיים ובני-קיימא' },
-          { he: 'מבנה', en: 'MIVNE', theme: 'arch', desc: 'גישה סטרוקטורלית נקייה לפרויקטים פרטיים וציבוריים' },
-          { he: 'חלל', en: 'HALAL', theme: 'arch', desc: 'אדריכלות פנים מינימליסטית עתירת אור טבעי' },
-          { he: 'פורמה', en: 'FORMA', theme: 'arch', desc: 'עיצוב תעשייתי ואדריכלי בקווים מדויקים' },
-          { he: 'זווית', en: 'ZAVIT', theme: 'arch', desc: 'תכנון אורבני ועיצוב חללים מסחריים' },
-          { he: 'יסוד', en: 'YESOD', theme: 'earth', desc: 'אדריכלות שקטה המבוססת על אבן, עץ ובטון חשוף' },
-          { he: 'קנה', en: 'KANE', theme: 'arch', desc: 'תכנון מדויק בקנה מידה אנושי ועל-זמני' },
-          { he: 'מפלס', en: 'MIFLAS', theme: 'arch', desc: 'עיצוב בתים פרטיים ודירות גג עירוניות' },
-          { he: 'חזית', en: 'HAZIT', theme: 'arch', desc: 'אדריכלות ציבורית, שימור ופיסול סביבתי' },
-          { he: 'אטריום', en: 'ATRIUM', theme: 'arch', desc: 'חללי עבודה, מלונות בוטיק ומרחבי אירוח' },
-          { he: 'גריד', en: 'GRID', theme: 'arch', desc: 'מערכות תכנון מודולריות ועיצוב פנים מסחרי' },
-          { he: 'צל', en: 'TZEL', theme: 'earth', desc: 'אדריכלות אקלימית מותאמת לאור הים-תיכוני' }
-        ],
-        nounsA: [
-          { he: 'אבן', en: 'STONE', theme: 'earth' },
-          { he: 'אור', en: 'LIGHT', theme: 'arch' },
-          { he: 'קו', en: 'LINE', theme: 'arch' },
-          { he: 'פנים', en: 'IN', theme: 'arch' },
-          { he: 'מסה', en: 'MASS', theme: 'earth' },
-          { he: 'עץ', en: 'TIMBER', theme: 'earth' },
-          { he: 'ברזל', en: 'STEEL', theme: 'arch' }
-        ],
-        nounsB: [
-          { he: 'ברזל', en: 'IRON', desc: 'משרד אדריכלים המתמחה בשימור מבנים ובנייה חומרית.' },
-          { he: 'בטון', en: 'CONCRETE', desc: 'עיצוב חללים עכשוויים המשלבים מסה ומינימליזם.' },
-          { he: 'חומר', en: 'MATTER', desc: 'סטודיו לעיצוב פנים, ריהוט וחללי תצוגה.' },
-          { he: 'חוץ', en: 'OUT', desc: 'תכנון בתי מגורים עם זרימה טבעית אל הנוף.' },
-          { he: 'צל', en: 'SHADOW', desc: 'אדריכלות ים-תיכונית רגישה לאור טבעי.' },
-          { he: 'פרופורציה', en: 'SCALE', desc: 'תכנון מוקפד לבתים פרטיים וחללי תרבות.' }
-        ],
-        prefixes: [
-          { he: 'סטודיו', en: 'STUDIO', style: 'לוגוטיפ סטודיו' },
-          { he: 'משרד', en: 'ATELIER', style: 'טיפוגרפיה מונומנטלית' },
-          { he: 'קבוצת', en: 'GROUP', style: 'לוגוטיפ סמכותי' },
-          { he: 'מעבדת', en: 'LAB', style: 'גיאומטרי מינימליסטי' }
-        ],
-        suffixes: [
-          { he: 'אדריכלים', en: 'ARCHITECTS', style: 'לוגוטיפ מקצועי' },
-          { he: 'תכנון ועיצוב', en: 'DESIGN', style: 'גיאומטרי מינימליסטי' },
-          { he: 'סטודיו', en: 'STUDIO', style: 'מונוגרמה אדריכלית' },
-          { he: 'פנים', en: 'INTERIORS', style: 'אדיטוריאלי' }
-        ],
-        morphemes: [
-          { he: 'מודולו', en: 'MODULO', theme: 'arch', desc: 'תכנון חללים מודולריים וריהוט אדריכלי.' },
-          { he: 'סטרוקטורה', en: 'STRUCTURA', theme: 'arch', desc: 'משרד אדריכלים לפרויקטים מורכבים ושימור.' },
-          { he: 'ארכיטקטון', en: 'ARCHITEKTON', theme: 'earth', desc: 'סטודיו רב-תחומי לאדריכלות ועיצוב מוצר.' },
-          { he: 'טקטוניקה', en: 'TECTONICA', theme: 'earth', desc: 'בנייה בת-קיימא מחומרים מקומיים גולמיים.' }
-        ],
-        numbers: ['01', '04', '12', '27', '90', '07', '16', '32', '08']
-      },
-      cosmetics: {
-        roots: [
-          { he: 'נבט', en: 'NEVET', theme: 'botanical', desc: 'פורמולות בוטניות מבוססות תמציות צמחים מקומיות' },
-          { he: 'טהור', en: 'TAHOR', theme: 'clinical', desc: 'דרמו-קוסמטיקה שקופה ונקייה לעור רגיש' },
-          { he: 'לורה', en: 'LORA', theme: 'botanical', desc: 'טיפוח יומיומי קליל ללא בישום מיותר' },
-          { he: 'טל', en: 'TAL', theme: 'botanical', desc: 'סרומים ותכשירי לחות מבוססי מים ומינרלים' },
-          { he: 'שמן', en: 'SHEMEN', theme: 'earth', desc: 'שמני הזנה טבעיים בכבישה קרה לעור ולשיער' },
-          { he: 'עלה', en: 'ALE', theme: 'botanical', desc: 'קוסמטיקה טבעונית באריזות זכוכית למילוי חוזר' },
-          { he: 'מינרל', en: 'MINERAL', theme: 'clinical', desc: 'טיפוח פעיל המשלב מלחי ים ורכיבים מדעיים' },
-          { he: 'רוך', en: 'ROCH', theme: 'botanical', desc: 'סדרת קרמים עדינה לשגרת טיפוח מרגיעה' },
-          { he: 'זוהר', en: 'ZOHAR', theme: 'clinical', desc: 'תכשירי הזנה והגנה יומיומית לעור בריא' },
-          { he: 'שרף', en: 'SARAF', theme: 'earth', desc: 'רוקחות טבעית מבוססת שרפים, שמנים וצמחי בר' },
-          { he: 'מרווה', en: 'MARVA', theme: 'botanical', desc: 'קוסמטיקה ים-תיכונית אורגנית במנות קטנות' },
-          { he: 'לחות', en: 'LAHUT', theme: 'clinical', desc: 'פורמולות ממוקדות לשיקום מחסום העור' },
-          { he: 'אלוורה', en: 'VERA', theme: 'botanical', desc: 'טיפוח מרגיע ונקי לכל המשפחה' },
-          { he: 'חימר', en: 'HEIMAR', theme: 'earth', desc: 'מסכות ניקוי וטיפוח מינרליות טבעיות' },
-          { he: 'בראשית', en: 'GENESIS', theme: 'botanical', desc: 'חזרה לרכיבים גולמיים וטהורים לטיפוח העור' }
-        ],
-        nounsA: [
-          { he: 'אדמה', en: 'EARTH', theme: 'earth' },
-          { he: 'מים', en: 'WATER', theme: 'botanical' },
-          { he: 'עור', en: 'SKIN', theme: 'clinical' },
-          { he: 'צמח', en: 'FLORA', theme: 'botanical' },
-          { he: 'שמן', en: 'OIL', theme: 'earth' },
-          { he: 'טל', en: 'DEW', theme: 'botanical' }
-        ],
-        nounsB: [
-          { he: 'שמן', en: 'OIL', desc: 'סדרת שמנים וקרמים בעבודת יד באריזות מילוי חוזר.' },
-          { he: 'עלה', en: 'LEAF', desc: 'טיפוח קליל ומרענן על בסיס תמציות ירוקות.' },
-          { he: 'אור', en: 'LIGHT', desc: 'פורמולות מתקדמות לשיקום והגנה על העור.' },
-          { he: 'מינרל', en: 'MINERAL', desc: 'שילוב מאוזן בין רפואת צמחים למדע העור.' },
-          { he: 'מלח', en: 'SALT', desc: 'טיפוח מינרלי בהשראת ים המלח והטבע המקומי.' }
-        ],
-        prefixes: [
-          { he: 'מעבדות', en: 'LABS', style: 'קליני-מינימליסטי' },
-          { he: 'רוקחות', en: 'APOTHECARY', style: 'תווית בוטנית' },
-          { he: 'בית', en: 'MAISON', style: 'סריף אלגנטי' },
-          { he: 'פורמולת', en: 'FORMULA', style: 'טיפוגרפיה מדעית' }
-        ],
-        suffixes: [
-          { he: 'בוטניקס', en: 'BOTANICALS', style: 'בוטני נקי' },
-          { he: 'טיפוח', en: 'SKINCARE', style: 'לוגוטיפ נקי' },
-          { he: 'לאב', en: 'LAB', style: 'קליני-מודרני' },
-          { he: 'דרמה', en: 'DERMA', style: 'קליני-מינימליסטי' }
-        ],
-        morphemes: [
-          { he: 'בוטניקה', en: 'BOTANICA', theme: 'botanical', desc: 'מותג טיפוח בוטני באריזות זכוכית ממוחזרות.' },
-          { he: 'דרמה פיור', en: 'DERMA PURE', theme: 'clinical', desc: 'סדרת סרומים פעילים בריכוזים שקופים.' },
-          { he: 'אקווה סקין', en: 'AQUA SKIN', theme: 'clinical', desc: 'לחות עמוקה מבוססת חומצה היאלורונית ומינרלים.' },
-          { he: 'פיטו לאב', en: 'PHYTO LAB', theme: 'botanical', desc: 'מחקר ורוקחות של תמציות צמחים פעילות.' }
-        ],
-        numbers: ['05', '09', '14', '21', '02', '18', '04', '11']
-      },
-      fintech: {
-        roots: [
-          { he: 'מאזן', en: 'MAZAN', theme: 'tech', desc: 'ניהול תזרים חכם לעסקים קטנים ועצמאיים' },
-          { he: 'קצב', en: 'KETZEV', theme: 'tech', desc: 'תשלומים וחיסכון אוטומטי בזמן אמת' },
-          { he: 'אופק', en: 'OFEK', theme: 'tech', desc: 'כלי השקעות ותכנון פיננסי שקוף ופשוט' },
-          { he: 'ערבה', en: 'AREVA', theme: 'tech', desc: 'מערכת בקרת תקציב והוצאות לצוותים' },
-          { he: 'תזרים', en: 'TAZRIM', theme: 'tech', desc: 'חיזוי פיננסי חכם וניהול חשבונות במקום אחד' },
-          { he: 'צמיחה', en: 'TZMIHA', theme: 'tech', desc: 'פלטפורמת חיסכון והשקעות מותאמת אישית' },
-          { he: 'גשר', en: 'GESHER', theme: 'tech', desc: 'סליקה והעברות בינלאומיות בעמלות שקופות' },
-          { he: 'ערך', en: 'ERECH', theme: 'tech', desc: 'ניהול נכסים והון אישי בממשק בהיר' },
-          { he: 'דיוק', en: 'DIYUK', theme: 'tech', desc: 'אוטומציה של הנהלת חשבונות ודוחות מס' },
-          { he: 'ליבה', en: 'LIBA', theme: 'tech', desc: 'תשתית פיננסית מאובטחת לחברות צומחות' },
-          { he: 'שקיפות', en: 'CLEAR', theme: 'tech', desc: 'ניהול פיננסי ללא עמלות נסתרות ואותיות קטנות' },
-          { he: 'קופה', en: 'KUPA', theme: 'tech', desc: 'חיסכון קבוצתי וניהול תקציב משותף חכם' },
-          { he: 'זרימה', en: 'FLOW', theme: 'tech', desc: 'סליקה מיידית וניהול חשבוניות לעצמאיים' },
-          { he: 'יתרה', en: 'YITRA', theme: 'tech', desc: 'אפליקציית מעקב הוצאות וחיסכון אוטומטי' },
-          { he: 'עוגן', en: 'OGEN', theme: 'tech', desc: 'תכנון פנסיוני וחיסכון ארוך טווח לדור הצעיר' }
-        ],
-        nounsA: [
-          { he: 'הון', en: 'CAPITAL', theme: 'tech' },
-          { he: 'קו', en: 'LINE', theme: 'tech' },
-          { he: 'נתון', en: 'DATA', theme: 'tech' },
-          { he: 'כסף', en: 'COIN', theme: 'tech' },
-          { he: 'מפתח', en: 'KEY', theme: 'tech' }
-        ],
-        nounsB: [
-          { he: 'נתונים', en: 'DATA', desc: 'קבלת החלטות פיננסיות מבוססת דאטה בזמן אמת.' },
-          { he: 'אופק', en: 'HORIZON', desc: 'אפליקציית חיסכון יומיומית שמנגישה השקעות לכולם.' },
-          { he: 'ערך', en: 'VALUE', desc: 'ניהול הוצאות ותקציב עסקי ללא בירוקרטיה.' },
-          { he: 'קצב', en: 'PULSE', desc: 'תשלומים מיידיים וניהול תזרים שוטף.' }
-        ],
-        prefixes: [
-          { he: 'מערכת', en: 'CORE', style: 'טכנולוגי חד' },
-          { he: 'פלטפורמת', en: 'FLOW', style: 'סמל דינמי' },
-          { he: 'תשתית', en: 'GRID', style: 'מונוגרמה נקייה' }
-        ],
-        suffixes: [
-          { he: 'פיי', en: 'PAY', style: 'סמל דינמי' },
-          { he: 'פיננסים', en: 'FINANCE', style: 'סמכותי ועדכני' },
-          { he: 'פלו', en: 'FLOW', style: 'לוגוטיפ מודרני' },
-          { he: 'קפיטל', en: 'CAPITAL', style: 'מונוגרמה נקייה' },
-          { he: 'וולט', en: 'VAULT', style: 'טכנולוגי חד' }
-        ],
-        morphemes: [
-          { he: 'קפיטלו', en: 'CAPITALO', theme: 'tech', desc: 'ניהול הון והשקעות חכמות בלחיצת כפתור.' },
-          { he: 'פלו-פיי', en: 'FLOWPAY', theme: 'tech', desc: 'תשלומים מהירים וניהול תזרים לעסקים.' },
-          { he: 'מונוליט פיננסים', en: 'MONOLITH', theme: 'tech', desc: 'בנקאות דיגיטלית שקופה לחברות טכנולוגיה.' },
-          { he: 'סנטרו', en: 'CENTRO', theme: 'tech', desc: 'מרכז שליטה פיננסי לעצמאיים ויוצרים.' }
-        ],
-        numbers: ['360', '24', '10', '01', '88', '50', '02', '100']
-      },
-      bakery: {
-        roots: [
-          { he: 'שאור', en: 'SEOR', theme: 'bakery', desc: 'מאפיית בוטיק ללחמי מחמצת ארוכי התפחה' },
-          { he: 'חיטה', en: 'HITA', theme: 'bakery', desc: 'פטיסרי ומאפייה שכונתית עם תפריט עונתי' },
-          { he: 'קרום', en: 'KRUM', theme: 'bakery', desc: 'מאפים מלוחים ומתוקים הנאפים לאורך כל היום' },
-          { he: 'שיפון', en: 'SHIFON', theme: 'bakery', desc: 'לחמים כפריים מקמחים מלאים וטחינת ריחיים' },
-          { he: 'חמאה', en: 'HEMA', theme: 'bakery', desc: 'מאפי בוקר צרפתיים בעבודת יד מוקפדת' },
-          { he: 'דגן', en: 'DAGAN', theme: 'earth', desc: 'מאפייה ארטיזנלית המתמחה בזני דגנים עתיקים' },
-          { he: 'קמח', en: 'KEMAH', theme: 'bakery', desc: 'בית מאפה שכונתי עם לחמים טריים מהתנור' },
-          { he: 'לישה', en: 'LISHA', theme: 'bakery', desc: 'אפייה איטית בעבודת יד מתוך אהבה לחומר' },
-          { he: 'אלומה', en: 'ALUMA', theme: 'earth', desc: 'קונדיטוריה ומאפיית בוטיק מחומרי גלם מקומיים' },
-          { he: 'שמרים', en: 'SHMARIM', theme: 'bakery', desc: 'מאפי שמרים עשירים ועוגות ביתיות טריות' },
-          { he: 'כוסמין', en: 'KUSMIN', theme: 'earth', desc: 'אפייה בריאה מקמחים מלאים וטבעיים' },
-          { he: 'טאבון', en: 'TABOON', theme: 'bakery', desc: 'מאפים חמים מהאבן, פוקאצ׳ות ולחמי שטוחים' },
-          { he: 'בריוש', en: 'BRIOCHE', theme: 'bakery', desc: 'מאפי חמאה רכים וקונדיטוריה קלאסית' },
-          { he: 'גרעין', en: 'GARIN', theme: 'earth', desc: 'לחמי דגנים עשירים עם זרעים קלויים' },
-          { he: 'מחמצת', en: 'SOURDOUGH', theme: 'bakery', desc: 'התפחה טבעית של 36 שעות ללא שמרים תעשייתיים' }
-        ],
-        nounsA: [
-          { he: 'תנור', en: 'OVEN', theme: 'bakery' },
-          { he: 'קמח', en: 'FLOUR', theme: 'bakery' },
-          { he: 'חמאה', en: 'BUTTER', theme: 'bakery' },
-          { he: 'חיטה', en: 'WHEAT', theme: 'earth' },
-          { he: 'אבן', en: 'STONE', theme: 'earth' },
-          { he: 'דגן', en: 'GRAIN', theme: 'earth' }
-        ],
-        nounsB: [
-          { he: 'אבן', en: 'STONE', desc: 'מאפייה משפחתית המשלבת מסורת אפייה עם טעמים עכשוויים.' },
-          { he: 'מים', en: 'WATER', desc: 'לחמי מחמצת טבעיים ללא תוספים מלאכותיים.' },
-          { he: 'מלח', en: 'SALT', desc: 'פטיסרי עכשווי עם קרואסונים ומאפים מתקלפים.' },
-          { he: 'דבש', en: 'HONEY', desc: 'מאפים עונתיים מחומרי גלם מקומיים.' },
-          { he: 'שמן זית', en: 'OLIVE OIL', desc: 'אפייה ים-תיכונית עשירה בטעמים מקומיים.' }
-        ],
-        prefixes: [
-          { he: 'מאפיית', en: 'BAKERY', style: 'חותמת אומן' },
-          { he: 'בית המאפה', en: 'BOULANGERIE', style: 'קלאסי-כפרי' },
-          { he: 'תנור', en: 'OVEN', style: 'טיפוגרפיה חמה' },
-          { he: 'קונדיטוריית', en: 'PATISSERIE', style: 'סריף אלגנטי' }
-        ],
-        suffixes: [
-          { he: 'מאפייה', en: 'BAKERY', style: 'טיפוגרפיה חמה' },
-          { he: 'ופטיסרי', en: 'PATISSERIE', style: 'איור בוטני עדין' },
-          { he: 'לחם ומאפה', en: 'BREAD', style: 'חותמת אומן' },
-          { he: 'בייקרי', en: 'BAKEHOUSE', style: 'מודרני-חם' }
-        ],
-        morphemes: [
-          { he: 'קרוסטה', en: 'CRUSTA', theme: 'bakery', desc: 'מאפיית בוטיק ללחמים פריכים ומאפי בוקר.' },
-          { he: 'פטיסרי נואר', en: 'PATISSERIE NOIR', theme: 'bakery', desc: 'קונדיטוריה עכשווית וקינוחים אישיים.' },
-          { he: 'בולנז׳רי 12', en: 'BOULANGERIE 12', theme: 'bakery', desc: 'מאפייה שכונתית באווירה פריזאית חמה.' },
-          { he: 'סרדור', en: 'CERES', theme: 'earth', desc: 'אפייה ארטיזנלית מדגנים אורגניים מקומיים.' }
-        ],
-        numbers: ['18', '06', '22', '11', '30', '09', '03', '14']
-      },
-      wellness: {
-        roots: [
-          { he: 'נשימה', en: 'NESHIMA', theme: 'wellness', desc: 'סטודיו לפילאטיס, תנועה ומיינדפולנס במרכז העיר' },
-          { he: 'איזון', en: 'IZUN', theme: 'wellness', desc: 'מרכז בריאות הוליסטי המשלב תזונה, תנועה ושינה' },
-          { he: 'שקט', en: 'SHEKET', theme: 'wellness', desc: 'מרחב ספא עירוני וטיפולי גוף באווירה רגועה' },
-          { he: 'דופק', en: 'DOFEK', theme: 'tech', desc: 'מועדון כושר ואימונים פונקציונליים בקבוצות קטנות' },
-          { he: 'זרימה', en: 'ZRIMA', theme: 'wellness', desc: 'סטודיו ליוגה ותנועה מודעת לכל הרמות' },
-          { he: 'גוף', en: 'GUF', theme: 'wellness', desc: 'מרכז שיקום, פילאטיס מכשירים וחיזוק יציבה' },
-          { he: 'רוגע', en: 'ROGA', theme: 'wellness', desc: 'מרחב מדיטציה, נשימה והתחדשות נפשית' },
-          { he: 'תנועה', en: 'TNUA', theme: 'wellness', desc: 'בית לתנועה חופשית, מחול ואימון גופני' },
-          { he: 'מעיין', en: 'MAYAN', theme: 'botanical', desc: 'מתחם טיפולי מים, סאונה ורוגע עירוני' },
-          { he: 'קשב', en: 'KESHEV', theme: 'wellness', desc: 'תרגול מיינדפולנס, נשימה ואיזון גוף-נפש' },
-          { he: 'ליבה', en: 'CORE', theme: 'wellness', desc: 'אימוני כוח, יציבה ופילאטיס ממוקד' },
-          { he: 'מרפא', en: 'MARPE', theme: 'botanical', desc: 'טיפולים משלימים, עיסוי רפואי והתאוששות' },
-          { he: 'אוויר', en: 'AVIR', theme: 'wellness', desc: 'סטודיו מואר לתרגול נשימה, יוגה ומתיחות' },
-          { he: 'שלווה', en: 'SHALVA', theme: 'wellness', desc: 'מקלט עירוני להאטת הקצב וחיבור פנימי' },
-          { he: 'חיוניות', en: 'VITAL', theme: 'tech', desc: 'תוכניות אימון ותזונה מותאמות אישית' }
-        ],
-        nounsA: [
-          { he: 'גוף', en: 'BODY', theme: 'wellness' },
-          { he: 'שקט', en: 'STILL', theme: 'wellness' },
-          { he: 'מים', en: 'WATER', theme: 'botanical' },
-          { he: 'נשימה', en: 'BREATH', theme: 'wellness' },
-          { he: 'כוח', en: 'STRENGTH', theme: 'tech' }
-        ],
-        nounsB: [
-          { he: 'נשימה', en: 'BREATH', desc: 'סטודיו לאימון מדויק וחיבור בין כוח לגמישות.' },
-          { he: 'תנועה', en: 'MOTION', desc: 'מרחב עירוני המשלב יוגה, פילאטיס וטיפולי הרפיה.' },
-          { he: 'אבן', en: 'STONE', desc: 'מתחם ספא ובריאות בהשראת מעיינות טבעיים.' },
-          { he: 'רוגע', en: 'CALM', desc: 'מרכז להתאוששות, סאונה וטיפולי גוף.' }
-        ],
-        prefixes: [
-          { he: 'סטודיו', en: 'STUDIO', style: 'אורגני מאוזן' },
-          { he: 'מרחב', en: 'SPACE', style: 'טיפוגרפיה מרווחת' },
-          { he: 'מרכז', en: 'CLUB', style: 'דינמי ונקי' },
-          { he: 'בית', en: 'HOUSE', style: 'מינימליסטי חם' }
-        ],
-        suffixes: [
-          { he: 'סטודיו', en: 'STUDIO', style: 'אורגני מאוזן' },
-          { he: 'תנועה', en: 'MOVEMENT', style: 'דינמי ונקי' },
-          { he: 'וולנס', en: 'WELLNESS', style: 'סמל מינימליסטי' },
-          { he: 'ספייס', en: 'SPACE', style: 'טיפוגרפיה מרווחת' }
-        ],
-        morphemes: [
-          { he: 'פילאטיס לאב', en: 'PILATES LAB', theme: 'wellness', desc: 'סטודיו בוטיק לפילאטיס מכשירים ותנועה מדויקת.' },
-          { he: 'סומה', en: 'SOMA', theme: 'wellness', desc: 'מרכז לתנועה סומטית, יוגה וטיפול בגוף.' },
-          { he: 'אקווה תרפי', en: 'AQUA THERAPY', theme: 'botanical', desc: 'מתחם טיפולי מים, הידרותרפיה וסאונה.' },
-          { he: 'קינטיקה', en: 'KINETICA', theme: 'tech', desc: 'אימוני כוח, סיבולת ושיקום תנועתי.' }
-        ],
-        numbers: ['07', '15', '21', '03', '12', '33', '09', '18']
-      }
-    };
-
-    const THEME_TO_PALETTES = {
-      earth: ['clay_sand', 'espresso_terracotta', 'ochre_ink', 'monochrome_rust', 'olive_linen', 'pistachio_cocoa', 'saffron_teal'],
-      roast: ['espresso_terracotta', 'amber_roast', 'burgundy_cream', 'ochre_ink', 'tangerine_espresso', 'saffron_teal', 'cherry_pistachio', 'vermilion_cream', 'pantone_aqua_splash'],
-      arch: ['slate_brass', 'monochrome_rust', 'charcoal_sage', 'cobalt_concrete', 'clay_sand', 'bauhaus_primary', 'klein_ochre', 'vermilion_cream', 'crimson_sky', 'pantone_aqua_splash'],
-      botanical: ['olive_linen', 'charcoal_sage', 'lavender_mineral', 'blush_fig', 'plum_sand', 'forest_butter', 'matcha_lilac', 'pistachio_cocoa', 'peach_royal', 'lemon_ultramarine', 'pantone_aqua_splash'],
-      clinical: ['nordic_ice', 'cobalt_concrete', 'lavender_mineral', 'slate_brass', 'acid_mint_ink', 'electric_orchid', 'crimson_sky', 'pantone_aqua_splash'],
-      tech: ['cobalt_concrete', 'emerald_volt', 'indigo_coral', 'nordic_ice', 'slate_brass', 'cyber_lime_void', 'magenta_tangerine', 'electric_orchid', 'hyper_violet_gold', 'acid_mint_ink', 'marigold_cobalt', 'pantone_aqua_splash'],
-      bakery: ['ochre_ink', 'amber_roast', 'burgundy_cream', 'blush_fig', 'clay_sand', 'tangerine_espresso', 'vermilion_cream', 'cherry_pistachio', 'lemon_ultramarine'],
-      wellness: ['lavender_mineral', 'olive_linen', 'plum_sand', 'nordic_ice', 'indigo_coral', 'charcoal_sage', 'matcha_lilac', 'peach_royal', 'acid_mint_ink', 'cyber_lime_void', 'pantone_aqua_splash']
-    };
-
-    /**
-     * Pick a root or item preferring ones not recently used
-     */
-    function pickFreshItem(arr, keyFn) {
-      if (!arr || arr.length === 0) return null;
-      const fresh = arr.filter(item => !state.usedRootsHistory.has(keyFn(item)));
-      const pool = fresh.length > 0 ? fresh : arr;
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      state.usedRootsHistory.add(keyFn(chosen));
-      if (state.usedRootsHistory.size > 35) {
-        const oldest = state.usedRootsHistory.values().next().value;
-        state.usedRootsHistory.delete(oldest);
-      }
-      return chosen;
+    function pickFreshItem(pool, keyFn) {
+      if (!Array.isArray(pool) || pool.length === 0) return null;
+      const fresh = pool.filter(item => !state.usedNamesHistory.has(keyFn(item)));
+      const source = fresh.length > 0 ? fresh : pool;
+      return source[Math.floor(Math.random() * source.length)];
     }
 
     /**
-     * Synthesize a unique, realistic brand object from multi-layer combinatorial blueprints
+     * Render Stage 01: Brand Name Card
      */
-    function synthesizeUniqueBrand(industryKey) {
-      const bp = BRAND_NAME_BLUEPRINTS[industryKey] || BRAND_NAME_BLUEPRINTS.coffee;
-      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-
-      // Try up to 60 combinations across 6 distinct structural patterns to guarantee zero repetition
-      for (let attempt = 0; attempt < 60; attempt++) {
-        const pattern = Math.floor(Math.random() * 6);
-        let candidate = null;
-
-        if (pattern === 0) {
-          // Pattern A: Bilingual Single Root (e.g., "תלם / TELEM")
-          const root = pickFreshItem(bp.roots, r => industryKey + ':' + r.en);
-          candidate = {
-            name: root.he + ' / ' + root.en,
-            style: 'לוגוטיפ דו-לשוני',
-            tagline: root.desc + '.',
-            compatiblePalettes: THEME_TO_PALETTES[root.theme] || THEME_TO_PALETTES.earth
-          };
-        } else if (pattern === 1) {
-          // Pattern B: Root + Studio Number (e.g., "קלייה 24 / KLIYA 24")
-          const root = pickFreshItem(bp.roots, r => industryKey + ':' + r.en);
-          const num = pick(bp.numbers);
-          candidate = {
-            name: root.he + ' ' + num + ' / ' + root.en + ' ' + num,
-            style: 'לוגוטיפ ממוספר',
-            tagline: root.desc + '.',
-            compatiblePalettes: THEME_TO_PALETTES[root.theme] || THEME_TO_PALETTES.earth
-          };
-        } else if (pattern === 2) {
-          // Pattern C: Prefix + Root (e.g., "סטודיו קו / STUDIO KAV")
-          const root = pickFreshItem(bp.roots, r => industryKey + ':' + r.en);
-          const prefix = pick(bp.prefixes);
-          candidate = {
-            name: prefix.he + ' ' + root.he + ' / ' + prefix.en + ' ' + root.en,
-            style: prefix.style,
-            tagline: root.desc + '.',
-            compatiblePalettes: THEME_TO_PALETTES[root.theme] || THEME_TO_PALETTES.earth
-          };
-        } else if (pattern === 3) {
-          // Pattern D: Root + Suffix (e.g., "מאזן פיי / MAZAN PAY")
-          const root = pickFreshItem(bp.roots, r => industryKey + ':' + r.en);
-          const suffix = pick(bp.suffixes);
-          candidate = {
-            name: root.he + ' ' + suffix.he + ' / ' + root.en + ' ' + suffix.en,
-            style: suffix.style,
-            tagline: root.desc + '.',
-            compatiblePalettes: THEME_TO_PALETTES[root.theme] || THEME_TO_PALETTES.earth
-          };
-        } else if (pattern === 4 && bp.nounsA && bp.nounsB) {
-          // Pattern E: Dynamic "Noun A & Noun B" Pair (e.g., "אבן ומים / STONE & WATER")
-          const a = pickFreshItem(bp.nounsA, n => industryKey + ':A:' + n.en);
-          const b = pick(bp.nounsB.filter(x => x.en !== a.en));
-          candidate = {
-            name: a.he + ' ו' + b.he + ' / ' + a.en + ' & ' + b.en,
-            style: 'שילוב ניגודי',
-            tagline: b.desc,
-            compatiblePalettes: THEME_TO_PALETTES[a.theme] || THEME_TO_PALETTES.earth
-          };
-        } else if (bp.morphemes) {
-          // Pattern F: Modern Compound / Studio Coinage (e.g., "מודולו / MODULO")
-          const morph = pickFreshItem(bp.morphemes, m => industryKey + ':M:' + m.en);
-          candidate = {
-            name: morph.he + ' / ' + morph.en,
-            style: 'לוגוטיפ מותג עכשווי',
-            tagline: morph.desc,
-            compatiblePalettes: THEME_TO_PALETTES[morph.theme] || THEME_TO_PALETTES.earth
-          };
-        }
-
-        if (candidate && !state.usedNamesHistory.has(candidate.name)) {
-          state.usedNamesHistory.add(candidate.name);
-          if (state.usedNamesHistory.size > 300) {
-            const firstKey = state.usedNamesHistory.values().next().value;
-            state.usedNamesHistory.delete(firstKey);
-          }
-          return candidate;
-        }
-      }
-
-      // Guaranteed unique fallback
-      const fallbackRoot = pick(bp.roots);
-      const fallbackNum = Math.floor(11 + Math.random() * 88);
-      const fallbackName = fallbackRoot.he + ' ' + fallbackNum + ' / ' + fallbackRoot.en + ' ' + fallbackNum;
-      state.usedNamesHistory.add(fallbackName);
-      return {
-        name: fallbackName,
-        style: 'לוגוטיפ מותג',
-        tagline: fallbackRoot.desc + '.',
-        compatiblePalettes: THEME_TO_PALETTES[fallbackRoot.theme] || THEME_TO_PALETTES.earth
-      };
-    }
-
-    /**
-     * Generate & Render Stage 01: Single Focused Brand Name
-     */
-    function generateBrandNames(animate = true, syncPalette = false) {
-      if (state.nameLocked) {
-        renderBrandNameSection(false);
-        return;
-      }
-
-      const industryKey = state.selections.industry?.key || 'coffee';
-      const chosen = synthesizeUniqueBrand(industryKey);
-      state.currentBrandObj = { ...chosen };
-      state.selectedName = chosen.name;
-
-      // Sync color palette if unlocked so colors always match the new brand name context
-      if (syncPalette && !state.locked.palette) {
-        state.selections.palette = getRandomOption('palette');
-        renderCards(['palette']);
-      }
-
-      renderBrandNameSection(animate);
-      updateBriefSummary();
-    }
-
     function renderBrandNameSection(animate = false) {
       const container = document.getElementById('singleBrandNameCard');
-      const badge = document.getElementById('nameContextBadge');
+      const lockBtn = document.getElementById('lockNameBtn');
       const lockIcon = document.getElementById('lockNameIcon');
       const lockLabel = document.getElementById('lockNameLabel');
-      const lockBtn = document.getElementById('lockNameBtn');
       const refreshBtn = document.getElementById('refreshNamesBtn');
+      const contextBadge = document.getElementById('nameContextBadge');
 
-      if (badge && state.selections.industry) {
-        badge.textContent = 'מותאם לתחום: ' + state.selections.industry.title;
+      if (contextBadge && state.selections.industry) {
+        contextBadge.textContent = 'מותאם לתחום: ' + state.selections.industry.title;
       }
 
-      if (lockIcon) lockIcon.textContent = state.nameLocked ? '🔒' : '🔓';
-      if (lockLabel) lockLabel.textContent = state.nameLocked ? 'שם נעול' : 'נעל שם';
-      if (lockBtn) {
+      if (lockBtn && lockIcon && lockLabel) {
         if (state.nameLocked) {
           lockBtn.classList.add('border-ink', 'bg-ink', 'text-surface');
           lockBtn.classList.remove('border-hairline', 'bg-canvas', 'text-ink');
+          lockIcon.textContent = '🔒';
+          lockLabel.textContent = 'שם נעול';
+          if (refreshBtn) refreshBtn.disabled = true;
+          if (refreshBtn) refreshBtn.classList.add('opacity-45', 'cursor-not-allowed');
         } else {
           lockBtn.classList.remove('border-ink', 'bg-ink', 'text-surface');
           lockBtn.classList.add('border-hairline', 'bg-canvas', 'text-ink');
+          lockIcon.textContent = '🔓';
+          lockLabel.textContent = 'נעל שם';
+          if (refreshBtn) refreshBtn.disabled = false;
+          if (refreshBtn) refreshBtn.classList.remove('opacity-45', 'cursor-not-allowed');
         }
-      }
-      if (refreshBtn) {
-        refreshBtn.disabled = state.nameLocked;
-        refreshBtn.classList.toggle('opacity-40', state.nameLocked);
-        refreshBtn.classList.toggle('cursor-not-allowed', state.nameLocked);
       }
 
       if (!container) return;
-
-      const brandName = state.selectedName || 'קלייה 24 / KLIYA 24';
-      const styleLabel = state.currentBrandObj?.style || 'לוגוטיפ מותג';
-      const tagline = state.currentBrandObj?.tagline || '';
+      const brand = state.currentBrandObj || {
+        name: state.selectedName || 'תלם / TELEM',
+        style: 'מותג עכשווי',
+        tagline: 'שם מותג דו-לשוני מותאם לתחום העיסוק.'
+      };
 
       container.innerHTML = `
-        <div class="rounded-2xl border ${state.nameLocked ? 'border-ink' : 'border-hairline'} bg-canvas p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${animate ? 'animate-card-pop' : ''}">
-          <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 text-[11px] font-mono text-muted">
-              <span class="px-2 py-0.5 rounded-md bg-surface border border-hairline text-ink">${styleLabel}</span>
-              ${state.nameLocked ? '<span class="text-accent font-medium">● נעול</span>' : ''}
+        <div class="ui-card rounded-2xl border ${state.nameLocked ? 'border-ink' : 'border-hairline'} bg-canvas p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 ${animate ? 'animate-card-pop' : ''}">
+          <div class="space-y-2.5">
+            <div class="inline-flex items-center gap-2 text-xs font-medium text-accent bg-surface border border-hairline px-3 py-1 rounded-full">
+              <span>${brand.style}</span>
             </div>
-            <div class="font-hand text-2xl sm:text-4xl tracking-wide text-ink leading-tight">
-              ${brandName}
+            <div class="font-hand text-3xl sm:text-5xl tracking-wide text-ink leading-tight">
+              ${brand.name}
             </div>
-            <p class="text-xs sm:text-sm text-muted max-w-2xl leading-relaxed">
-              ${tagline}
+            <p class="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
+              ${brand.tagline}
             </p>
           </div>
 
-          <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+          <div class="flex items-center gap-2.5 shrink-0">
             <button type="button" data-copy-brand-name="true"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-hairline bg-surface hover:border-ink text-xs sm:text-sm font-medium text-ink transition cursor-pointer">
+              class="ui-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-hairline bg-surface hover:border-ink text-xs sm:text-sm font-medium text-ink cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
               <span>העתק שם</span>
             </button>
           </div>
@@ -1297,182 +892,115 @@
     }
 
     /**
-     * Build HTML for a single Personality & Aesthetic Category Card
+     * Generate a New Brand Name for the Active Industry
+     */
+    function generateBrandNames(animate = true, syncPalette = false) {
+      if (state.nameLocked) return;
+      const industryKey = state.selections.industry?.key || 'coffee';
+      const brand = synthesizeUniqueBrand(industryKey);
+      state.currentBrandObj = brand;
+      state.selectedName = brand.name;
+
+      if (syncPalette && !state.locked.palette) {
+        state.selections.palette = getRandomOption('palette');
+        renderCards(['palette']);
+      } else {
+        updateBriefSummary();
+      }
+
+      renderBrandNameSection(animate);
+    }
+
+    /**
+     * Render Stage 02: Personality & Aesthetics Cards
      */
     function buildCategoryCardHTML(catId, isRolling = false) {
       const cat = BRAND_DATA[catId];
       const item = state.selections[catId];
-      const isLocked = Boolean(state.locked[catId]);
-
+      const isLocked = state.locked[catId];
       if (!cat || !item) return '';
 
-      const paletteSwatchesHTML =
-        catId === 'palette' && Array.isArray(item.colors)
-          ? `
-            <div class="mt-4 pt-4 border-t border-hairline">
-              <div class="grid grid-cols-5 gap-2">
-                ${item.colors
-                  .map(
-                    hex => `
-                    <button type="button" data-copy-hex="${hex}" title="לחץ להעתקת ${hex}"
-                      class="group/swatch flex flex-col items-center gap-1.5 text-center cursor-pointer">
-                      <span class="w-full h-11 rounded-xl border border-black/10 dark:border-white/15 shadow-xs transition-transform group-hover/swatch:scale-105"
-                        style="background-color: ${hex};"></span>
-                      <span class="font-mono text-[10px] sm:text-[11px] text-muted group-hover/swatch:text-ink transition">${hex}</span>
-                    </button>
-                  `
-                  )
-                  .join('')}
-              </div>
-            </div>
-          `
-          : '';
+      const isPalette = catId === 'palette';
+      const titleDisplay = isPalette
+        ? `<div class="flex flex-wrap items-center gap-1.5 mt-1">
+            ${(item.colors || [])
+              .map(
+                hex => `
+                <button type="button" data-copy-hex="${hex}" title="העתק ${hex}"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-hairline bg-canvas hover:border-ink font-mono text-xs text-ink cursor-pointer">
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background-color: ${hex};"></span>
+                  <span>${hex}</span>
+                </button>
+              `
+              )
+              .join('')}
+          </div>`
+        : `<h3 class="font-subheading text-xl sm:text-2xl font-semibold text-ink mt-1">${item.title}</h3>`;
+
+      const paletteSwatchesBar = isPalette
+        ? `<div class="mt-4 grid grid-cols-5 gap-2">
+            ${(item.colors || [])
+              .map(
+                hex => `
+                <button type="button" data-copy-hex="${hex}" title="העתק ${hex}"
+                  class="h-11 rounded-xl border border-black/10 dark:border-white/15 transition-transform hover:scale-[1.03] cursor-pointer"
+                  style="background-color: ${hex};"></button>
+              `
+              )
+              .join('')}
+          </div>`
+        : '';
 
       return `
-        <article class="rounded-2xl border ${isLocked ? 'border-ink' : 'border-hairline'} bg-surface p-5 sm:p-6 flex flex-col justify-between transition-colors ${isRolling ? 'animate-card-pop' : ''}">
+        <article class="ui-card rounded-2xl border ${isLocked ? 'border-ink' : 'border-hairline'} bg-surface p-6 sm:p-7 flex flex-col justify-between gap-5 ${isRolling ? 'animate-card-pop' : ''}">
           <div>
-            <!-- Card Top Meta & Controls -->
-            <div class="flex items-center justify-between gap-2 pb-4 border-b border-hairline">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-hairline">
               <div class="flex items-center gap-2.5">
                 ${renderDieSVG(item.dieValue || 1, isRolling)}
-                <div>
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-muted block">${cat.tag}</span>
-                  <h3 class="text-xs sm:text-sm font-medium text-ink">${cat.label}</h3>
-                </div>
+                <span class="font-subheading text-xs sm:text-sm font-semibold text-ink">${cat.label}</span>
               </div>
 
-              <div class="flex items-center gap-2">
-                <button type="button" data-toggle-lock="${catId}" title="${isLocked ? 'שחרר נעילה' : 'נעל קטגוריה'}"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-medium transition cursor-pointer ${
-                    isLocked
-                      ? 'border-ink bg-ink text-surface'
-                      : 'border-hairline bg-canvas text-muted hover:text-ink hover:border-ink'
-                  }">
-                  <span>${isLocked ? '🔒' : '🔓'}</span>
-                  <span class="hidden sm:inline">${isLocked ? 'נעול' : 'נעל'}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-toggle-lock="${catId}" aria-label="${isLocked ? 'שחרר נעילה' : 'נעל קטגוריה'}"
+                  class="ui-btn px-3 py-1.5 rounded-lg border ${isLocked ? 'border-ink bg-ink text-surface' : 'border-hairline bg-canvas text-ink hover:border-ink'} text-xs font-medium cursor-pointer">
+                  ${isLocked ? '🔒 נעול' : '🔓 נעל'}
                 </button>
 
-                <button type="button" data-roll-single="${catId}" ${isLocked ? 'disabled' : ''} title="הגרל מחדש"
-                  class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-hairline bg-canvas text-ink transition ${
-                    isLocked
-                      ? 'opacity-35 cursor-not-allowed'
-                      : 'hover:border-ink active:scale-95 cursor-pointer'
-                  }">
+                <button type="button" data-roll-single="${catId}" ${isLocked ? 'disabled' : ''} aria-label="הגרל ${cat.label}"
+                  class="ui-btn px-3 py-1.5 rounded-lg border border-hairline bg-surface hover:border-ink text-xs font-medium text-ink ${isLocked ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}">
                   ↻
                 </button>
               </div>
             </div>
 
-            <!-- Title & Detail -->
-            <div class="mt-4 space-y-1.5">
-              ${
-                catId === 'palette'
-                  ? ''
-                  : `<h4 class="font-hand text-lg sm:text-xl tracking-wide text-ink leading-snug">
-                      ${item.title}
-                    </h4>`
-              }
-              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            <div class="mt-4">
+              ${titleDisplay}
+              <p class="text-xs sm:text-sm text-muted leading-relaxed mt-2">
                 ${item.detail}
               </p>
+              ${paletteSwatchesBar}
             </div>
           </div>
-
-          ${paletteSwatchesHTML}
         </article>
       `;
     }
 
-    /**
-     * Roll All Unlocked Categories & Brand Name Coherently (with Anti-Repetition Brief Guard)
-     */
-    function rollAll() {
-      const allLocked =
-        state.nameLocked && ALL_CATEGORY_ORDER.every(catId => Boolean(state.locked[catId]));
-      if (allLocked) {
-        showToast('כל הקטגוריות נעולות! שחררו נעילה כדי להטיל מחדש.');
-        return;
-      }
-
-      playDiceSound(false);
-      spinBrandWheelLogo(360);
-
-      const mainIcon = document.getElementById('mainRollIcon');
-      if (mainIcon) {
-        mainIcon.classList.add('rotate-180');
-        setTimeout(() => mainIcon.classList.remove('rotate-180'), 350);
-      }
-
-      const rolledIds = [];
-      let attempts = 0;
-
-      // Roll until we get a combination signature that hasn't appeared yet in this session
-      do {
-        rolledIds.length = 0;
-
-        if (!state.locked.industry) {
-          state.selections.industry = getRandomOption('industry');
-          rolledIds.push('industry');
-        }
-
-        if (!state.nameLocked) {
-          const industryKey = state.selections.industry?.key || 'coffee';
-          const chosen = synthesizeUniqueBrand(industryKey);
-          state.currentBrandObj = { ...chosen };
-          state.selectedName = chosen.name;
-        }
-
-        ['audience', 'vibe', 'palette'].forEach(catId => {
-          if (!state.locked[catId]) {
-            state.selections[catId] = getRandomOption(catId);
-            rolledIds.push(catId);
-          }
-        });
-
-        attempts++;
-        const sig = [
-          state.selectedName,
-          state.selections.industry?.key,
-          state.selections.audience?.key,
-          state.selections.vibe?.key,
-          state.selections.palette?.key
-        ].join('|');
-
-        if (!state.usedBriefSignatures.has(sig) || attempts >= 15) {
-          state.usedBriefSignatures.add(sig);
-          if (state.usedBriefSignatures.size > 250) {
-            const oldest = state.usedBriefSignatures.values().next().value;
-            state.usedBriefSignatures.delete(oldest);
-          }
-          break;
-        }
-      } while (attempts < 15);
-
-      renderBrandNameSection(!state.nameLocked);
-      renderCards(rolledIds);
-    }
-
-    /**
-     * Render Personality & Aesthetic Category Grid
-     */
     function renderCards(rollingIds = []) {
-      const personalityGrid = document.getElementById('personalityCardsGrid');
+      const grid = document.getElementById('personalityCardsGrid');
+      const unlockAllBtn = document.getElementById('unlockAllBtn');
 
-      if (personalityGrid) {
-        personalityGrid.innerHTML = PERSONALITY_CATEGORIES.map(catId =>
+      if (grid) {
+        grid.innerHTML = ALL_CATEGORY_ORDER.map(catId =>
           buildCategoryCardHTML(catId, rollingIds.includes(catId))
         ).join('');
       }
 
-      // Show/Hide Unlock All button if any item is locked
-      const anyLocked =
-        state.nameLocked || ALL_CATEGORY_ORDER.some(catId => Boolean(state.locked[catId]));
-      const unlockBtn = document.getElementById('unlockAllBtn');
-      if (unlockBtn) {
+      const anyLocked = Object.values(state.locked).some(Boolean) || state.nameLocked;
+      if (unlockAllBtn) {
         if (anyLocked) {
-          unlockBtn.classList.remove('hidden');
+          unlockAllBtn.classList.remove('hidden');
         } else {
-          unlockBtn.classList.add('hidden');
+          unlockAllBtn.classList.add('hidden');
         }
       }
 
@@ -1480,74 +1008,190 @@
     }
 
     /**
-     * Draw 1 random option for a given category (with logical industry & brand-name compatibility)
+     * Roll All Unlocked Categories & Brand Name
      */
-    function getRandomOption(catId) {
-      const cat = BRAND_DATA[catId];
-      if (!cat || !cat.options || cat.options.length === 0) {
-        return { title: '', detail: '', dieValue: 1 };
+    function rollAll() {
+      const allLocked = ALL_CATEGORY_ORDER.every(catId => state.locked[catId]) && state.nameLocked;
+      if (allLocked) {
+        showToast('כל הפרמטרים נעולים — שחררו נעילה כדי להטיל מחדש');
+        return;
       }
 
-      let pool = cat.options;
+      playDiceSound(false);
+      spinBrandWheelLogo(360);
 
-      // Filter audience, vibe, and palette logically based on active industry & brand name
-      if (catId === 'audience' && state.selections.industry?.compatibleAudiences) {
-        const compatible = pool.filter(opt =>
-          state.selections.industry.compatibleAudiences.includes(opt.key)
-        );
-        if (compatible.length > 0) pool = compatible;
-      } else if (catId === 'vibe' && state.selections.industry?.compatibleVibes) {
-        const compatible = pool.filter(opt =>
-          state.selections.industry.compatibleVibes.includes(opt.key)
-        );
-        if (compatible.length > 0) pool = compatible;
-      } else if (catId === 'palette') {
-        const allowedKeys = getAllowedPaletteKeys();
-        if (allowedKeys && allowedKeys.length > 0) {
-          const compatible = pool.filter(opt => allowedKeys.includes(opt.key));
-          if (compatible.length > 0) pool = compatible;
+      const rollIcon = document.getElementById('mainRollIcon');
+      if (rollIcon) {
+        rollIcon.classList.remove('animate-die-roll');
+        void rollIcon.offsetWidth;
+        rollIcon.classList.add('animate-die-roll');
+      }
+
+      const rolledCategories = [];
+      if (!state.locked.industry) {
+        state.selections.industry = getRandomOption('industry');
+        rolledCategories.push('industry');
+      }
+
+      if (!state.nameLocked) {
+        const industryKey = state.selections.industry?.key || 'coffee';
+        const brand = synthesizeUniqueBrand(industryKey);
+        state.currentBrandObj = brand;
+        state.selectedName = brand.name;
+      }
+
+      ['audience', 'vibe', 'palette'].forEach(catId => {
+        if (!state.locked[catId]) {
+          state.selections[catId] = getRandomOption(catId);
+          rolledCategories.push(catId);
         }
+      });
+
+      renderCards(rolledCategories);
+      renderBrandNameSection(!state.nameLocked);
+    }
+
+    /**
+     * Curated Contemporary Design & Business Brand Directory
+     * Inspired by modern global studios, D2C brands, hospitality & tech ventures.
+     * Clean, memorable, natural names — zero awkward numbers or forced combinations.
+     */
+    const REAL_BRAND_DIRECTORY = {
+      coffee: [
+        { he: 'נחת', en: 'NAHAT', vibeFit: ['warm_craft', 'minimal_editorial', 'nostalgic_modern'], theme: 'roast', style: 'מיקרו-קלייה ובר אספרסו', rationale: 'שם עברי קצר ונקי שמזקק את רגע השקט של הקפה הראשון בבוקר.' },
+        { he: 'קורו', en: 'KORO', vibeFit: ['minimal_editorial', 'quiet_luxury'], theme: 'roast', style: 'קפה ספיישלטי ואירוח מינימליסטי', rationale: 'שם מודרני בן שתי הברות עם צליל עגול שנראה מצוין על אריזות וטיפו.' },
+        { he: 'סורה', en: 'SORA', vibeFit: ['calm_organic', 'minimal_editorial'], theme: 'earth', style: 'בית קלייה בהשראה יפנית-נורדית', rationale: 'מילה קצרה ואוורירית שמבטאת קלייה בהירה, חליטת פילטר ודיוק.' },
+        { he: 'אוריג׳ין', en: 'ORIGIN', vibeFit: ['clean_clinical', 'minimal_editorial'], theme: 'earth', style: 'קפה חד-זני וסחר ישיר', rationale: 'שם על-זמני המציב במרכז את חוות הגידול והשקיפות המלאה.' },
+        { he: 'תלם', en: 'TELEM', vibeFit: ['warm_craft', 'nostalgic_modern'], theme: 'earth', style: 'בית קלייה ומעדנייה מקומית', rationale: 'שם ישראלי שורשי ובעל אופי ארטיזנלי מאופק.' },
+        { he: 'קפליקס', en: 'CAFFELIX', vibeFit: ['warm_craft', 'bold_urban'], theme: 'roast', style: 'בית קלייה אורבני עצמאי', rationale: 'שם קליט ואנרגטי בסגנון בתי הקלייה המובילים בעולם.' },
+        { he: 'נומה', en: 'NOMA', vibeFit: ['quiet_luxury', 'minimal_editorial'], theme: 'roast', style: 'אספרסו בר וקונספט סטור', rationale: 'שם בינלאומי קצר בעל נוכחות אדריכלית נקייה.' },
+        { he: 'אלטו', en: 'ALTO', vibeFit: ['bold_urban', 'smart_tech'], theme: 'roast', style: 'מותג קפה מוכן לשתייה וציוד חליטה', rationale: 'שם חד ומודרני שמשדר אנרגיה, גובה ובהירות.' },
+        { he: 'מילו', en: 'MILO', vibeFit: ['warm_craft', 'calm_organic'], theme: 'earth', style: 'בית קפה שכונתי וקלייה יומית', rationale: 'שם חם, נגיש וידידותי שמתחבר מיד לקהילה המקומית.' },
+        { he: 'קרמה', en: 'CREMA', vibeFit: ['nostalgic_modern', 'quiet_luxury'], theme: 'roast', style: 'אספרסו בר איטלקי עכשווי', rationale: 'מחווה אלגנטית לתרבות האספרסו הקלאסית בפרשנות מודרנית.' },
+        { he: 'אורו', en: 'ORO', vibeFit: ['quiet_luxury', 'warm_craft'], theme: 'roast', style: 'פולי קפה מובחרים במנות קטנות', rationale: 'שם קצר בן שלוש אותיות שמעניק תחושה של זהב נוזלי ויוקרה שקטה.' },
+        { he: 'לומה', en: 'LUMA', vibeFit: ['calm_organic', 'minimal_editorial'], theme: 'earth', style: 'בר חליטות קרות וקפה בוטני', rationale: 'שם רך ומואר שמתאים למותג לייף-סטייל עכשווי.' }
+      ],
+      architecture: [
+        { he: 'קאנסו', en: 'KANSO', vibeFit: ['minimal_editorial', 'quiet_luxury'], theme: 'arch', style: 'אדריכלות מינימליסטית ועיצוב חללים', rationale: 'עיקרון עיצובי יפני שמשמעותו פשטות, ניקיון והסרת המיותר.' },
+        { he: 'פורמה', en: 'FORMA', vibeFit: ['quiet_luxury', 'minimal_editorial'], theme: 'arch', style: 'סטודיו לאדריכלות ועיצוב מוצר', rationale: 'שם קלאסי ומונומנטלי עם נוכחות טיפוגרפית חזקה.' },
+        { he: 'מידה', en: 'MIDA', vibeFit: ['minimal_editorial', 'warm_craft'], theme: 'arch', style: 'תכנון אדריכלי בקנה מידה אנושי', rationale: 'מילה עברית מדויקת שמעבירה פרופורציה, איזון ותשומת לב לפרטים.' },
+        { he: 'מונולית', en: 'MONOLITH', vibeFit: ['bold_urban', 'quiet_luxury'], theme: 'arch', style: 'אדריכלות מסחרית וחללי תצוגה', rationale: 'שם בעל משקל אדריכלי המזוהה עם חומריות עוצמתית ונוכחות על-זמנית.' },
+        { he: 'אטריום', en: 'ATRIUM', vibeFit: ['quiet_luxury', 'calm_organic'], theme: 'arch', style: 'אדריכלות אירוח, מלונאות ומגורים', rationale: 'החלל הפנימי הפתוח אל השמיים — סמל לאור טבעי וזרימה.' },
+        { he: 'פֶּלֶס', en: 'PELES', vibeFit: ['clean_clinical', 'minimal_editorial'], theme: 'arch', style: 'תכנון הנדסי ועיצוב פנים מדויק', rationale: 'כלי המדידה של האדריכל — מבטא דיוק, יושרה וביצוע מוקפד.' },
+        { he: 'אונדה', en: 'ONDA', vibeFit: ['warm_craft', 'calm_organic'], theme: 'earth', style: 'עיצוב פנים אורגני וריהוט בהזמנה', rationale: 'משמעותו "גל" — מבטא קווים רכים, תנועה זורמת ואדריכלות חמה.' },
+        { he: 'אקסיס', en: 'AXIS', vibeFit: ['bold_urban', 'smart_tech'], theme: 'arch', style: 'תכנון עירוני ומבני ציבור', rationale: 'ציר התכנון המרכזי — שם גיאומטרי חד ומוכר בעולם העיצוב.' },
+        { he: 'סטודיו קו', en: 'KAV STUDIO', vibeFit: ['minimal_editorial', 'clean_clinical'], theme: 'arch', style: 'סטודיו רב-תחומי לאדריכלות ועיצוב', rationale: 'נקודת ההתחלה של כל שרטוט — פשוט, מזוקק ובלתי נשכח.' },
+        { he: 'סוליס', en: 'SOLIS', vibeFit: ['warm_craft', 'quiet_luxury'], theme: 'earth', style: 'אדריכלות ים-תיכונית ובתים פרטיים', rationale: 'בהשראת אור השמש הטבעי שמעצב את החלל לאורך שעות היום.' },
+        { he: 'אֶתֶר', en: 'AETHER', vibeFit: ['minimal_editorial', 'smart_tech'], theme: 'arch', style: 'עיצוב סביבות עבודה וגלריות', rationale: 'שם אוורירי ועכשווי המדגיש מרחב, אור וניקיון חזותי.' },
+        { he: 'מודולו', en: 'MODULO', vibeFit: ['smart_tech', 'bold_urban'], theme: 'arch', style: 'אדריכלות מודולרית ובנייה חכמה', rationale: 'שם בינלאומי המבטא שיטתיות, גמישות וחדשנות תכנונית.' }
+      ],
+      cosmetics: [
+        { he: 'וֶרָה', en: 'VERA', vibeFit: ['quiet_luxury', 'clean_clinical'], theme: 'clinical', style: 'טיפוח עור נקי ופורמולות פעילות', rationale: 'שם אלגנטי וקצר שמשדר אמינות, ניקיון ויוקרה מאופקת.' },
+        { he: 'קורה', en: 'KORA', vibeFit: ['calm_organic', 'quiet_luxury'], theme: 'botanical', style: 'קוסמטיקה בוטנית מודרנית', rationale: 'שם רך ובינלאומי עם צליל טבעי שמתאים למותג D2C מוביל.' },
+        { he: 'לורה', en: 'LORA', vibeFit: ['calm_organic', 'warm_craft'], theme: 'botanical', style: 'מוצרי טיפוח יומיומיים ובישום', rationale: 'שם נשי, על-זמני וקליט שנראה נהדר על אריזות זכוכית.' },
+        { he: 'פּוּרָה', en: 'PURA', vibeFit: ['clean_clinical', 'minimal_editorial'], theme: 'clinical', style: 'דרמו-קוסמטיקה מינימליסטית', rationale: 'התמקדות בטוהר הרכיבים ובהסרת כל מה שאינו חיוני לעור.' },
+        { he: 'מרווה', en: 'MARVA', vibeFit: ['warm_craft', 'calm_organic'], theme: 'botanical', style: 'רוקחות טבעית ים-תיכונית', rationale: 'צמח מרפא מקומי שמעגן את המותג בטבע הים-תיכוני האותנטי.' },
+        { he: 'סומה', en: 'SOMA', vibeFit: ['minimal_editorial', 'quiet_luxury'], theme: 'wellness', style: 'טיפוח גוף וריטואלים של רוגע', rationale: 'מונח קלאסי לגוף — מבטא חיבור הוליסטי וטיפוח מודע.' },
+        { he: 'אורה', en: 'AURA', vibeFit: ['quiet_luxury', 'calm_organic'], theme: 'botanical', style: 'סרומים, שמנים וטיפוח זוהר', rationale: 'שם קצר ומוכר המשדר חיוניות, אור וטיפוח יוקרתי.' },
+        { he: 'טאל', en: 'TAL', vibeFit: ['clean_clinical', 'minimal_editorial'], theme: 'clinical', style: 'תכשירי לחות מבוססי מים ומינרלים', rationale: 'הברה אחת צלולה שמעבירה מיד רעננות, לחות וניקיון.' },
+        { he: 'נורי', en: 'NORI', vibeFit: ['minimal_editorial', 'calm_organic'], theme: 'botanical', style: 'טיפוח בהשראה אסייתית ורכיבים ימיים', rationale: 'שם עכשווי וקליט המזוהה עם עולם ה-Clean Beauty הבינלאומי.' },
+        { he: 'אלמה', en: 'ALMA', vibeFit: ['warm_craft', 'quiet_luxury'], theme: 'botanical', style: 'מותג טיפוח ולייף-סטייל הוליסטי', rationale: 'שם חם ובינלאומי שמתחבר לנשמה, טבע ואיזון.' },
+        { he: 'קליר', en: 'CLEAR', vibeFit: ['clean_clinical', 'smart_tech'], theme: 'clinical', style: 'מותג טיפוח מבוסס מדע ושקיפות', rationale: 'שם חד וישיר שמבטיח תוצאות מוכחות ושקיפות מלאה.' },
+        { he: 'אלו', en: 'ALO', vibeFit: ['calm_organic', 'warm_craft'], theme: 'botanical', style: 'טיפוח צמחי במילוי חוזר', rationale: 'שם קצר, קליל ובר-קיימא שמדבר לקהל צעיר ומודע.' }
+      ],
+      fintech: [
+        { he: 'פאקט', en: 'PACT', vibeFit: ['minimal_editorial', 'clean_clinical'], theme: 'tech', style: 'פלטפורמה פיננסית לחוזים ותשלומים', rationale: 'מילה בת הברה אחת שמשדרת אמון, מחויבות וביטחון עסקי.' },
+        { he: 'רוב', en: 'ROVE', vibeFit: ['smart_tech', 'bold_urban'], theme: 'tech', style: 'בנקאות דיגיטלית וניהול הוצאות גלובלי', rationale: 'שם דינמי וקצר המיועד לחברות ויוצרים הפועלים מכל מקום בעולם.' },
+        { he: 'מאזן', en: 'MAZAN', vibeFit: ['clean_clinical', 'minimal_editorial'], theme: 'tech', style: 'מערכת חכמה לניהול תזרים עסקי', rationale: 'מושג פיננסי מדויק שמעניק תחושת שליטה ושקט תפעולי.' },
+        { he: 'אקסיס', en: 'AXIS', vibeFit: ['minimal_editorial', 'clean_clinical'], theme: 'tech', style: 'תשתית פיננסית לחברות טכנולוגיה', rationale: 'שם גיאומטרי חזק הממצב את המותג כציר המרכזי של העסק.' },
+        { he: 'וֶרוֹ', en: 'VERO', vibeFit: ['quiet_luxury', 'clean_clinical'], theme: 'tech', style: 'ניהול הון והשקעות שקוף', rationale: 'משמעותו "אמת" — שם קצר ואלגנטי שבונה אמון מיידי.' },
+        { he: 'קצב', en: 'KETZEV', vibeFit: ['bold_urban', 'smart_tech'], theme: 'tech', style: 'סליקה מהירה ותשלומים בזמן אמת', rationale: 'שם ישראלי אנרגטי שמבטא מהירות וזרימה ללא חיכוכים.' },
+        { he: 'עוגן', en: 'OGEN', vibeFit: ['quiet_luxury', 'calm_organic'], theme: 'tech', style: 'פלטפורמת חיסכון וביטחון פיננסי', rationale: 'סמל על-זמני ליציבות, הגנה וצמיחה ארוכת טווח.' },
+        { he: 'לוּם', en: 'LOOM', vibeFit: ['smart_tech', 'minimal_editorial'], theme: 'tech', style: 'אוטומציה פיננסית וחיבור חשבונות', rationale: 'שם קצר וחלק הממחיש אריגה חכמה של כל הנתונים במקום אחד.' },
+        { he: 'פלו', en: 'FLOW', vibeFit: ['smart_tech', 'calm_organic'], theme: 'tech', style: 'אפליקציה לניהול תקציב ותזרים אישי', rationale: 'שם אינטואיטיבי שמבטא ניהול כספים קליל וזורם.' },
+        { he: 'נובה', en: 'NOVA', vibeFit: ['bold_urban', 'smart_tech'], theme: 'tech', style: 'כרטיס אשראי חכם ובנקאות דיגיטלית', rationale: 'שם בינלאומי מודרני בעל נוכחות חזקה באפליקציה ובכרטיס.' },
+        { he: 'ערך', en: 'ERECH', vibeFit: ['quiet_luxury', 'minimal_editorial'], theme: 'tech', style: 'ניהול נכסים והשקעות למשפחות', rationale: 'מילה עברית סמכותית שממוקדת בבניית ערך אמיתי לאורך שנים.' },
+        { he: 'קור', en: 'CORE', vibeFit: ['clean_clinical', 'bold_urban'], theme: 'tech', style: 'מערכת ליבה פיננסית לעסקים', rationale: 'שם קצר ועוצמתי שמגדיר את התשתית החיונית של הארגון.' }
+      ],
+      bakery: [
+        { he: 'לחמים', en: 'LEHAMIM', vibeFit: ['warm_craft', 'nostalgic_modern'], theme: 'bakery', style: 'מאפיית בוטיק ארטיזנלית', rationale: 'שם ישראלי קלאסי, ישיר ואיקוני ששם את הלחם במרכז הבמה.' },
+        { he: 'שאור', en: 'SEOR', vibeFit: ['warm_craft', 'minimal_editorial'], theme: 'bakery', style: 'מאפיית מחמצת והתפחה איטית', rationale: 'הלב הפועם של המאפייה — שם מקצועי, אותנטי ובעל אופי.' },
+        { he: 'בריוש', en: 'BRIOCHE', vibeFit: ['quiet_luxury', 'nostalgic_modern'], theme: 'bakery', style: 'פטיסרי ובית מאפה צרפתי', rationale: 'שם קלאסי ומוכר שמעורר מיד תחושת רכות, חמאה ואיכות עילית.' },
+        { he: 'דגן', en: 'DAGAN', vibeFit: ['calm_organic', 'warm_craft'], theme: 'earth', style: 'מאפיית קמחים מלאים וזנים מקומיים', rationale: 'שם שורשי שמחבר בין השדה, החקלאות והתנור.' },
+        { he: 'קרום', en: 'KRUM', vibeFit: ['bold_urban', 'warm_craft'], theme: 'bakery', style: 'מאפיית לחמים ומאפים מלוחים', rationale: 'מילה קצרה ומדויקת שמעבירה את הקראנץ׳ והפריכות של הלחם.' },
+        { he: 'פאנה', en: 'PANE', vibeFit: ['minimal_editorial', 'quiet_luxury'], theme: 'bakery', style: 'מאפייה איטלקית מודרנית ובר אפייה', rationale: 'המילה האיטלקית ללחם — קצרה, אלגנטית ובינלאומית.' },
+        { he: 'אלומה', en: 'ALUMA', vibeFit: ['nostalgic_modern', 'calm_organic'], theme: 'earth', style: 'בית מאפה וקונדיטוריה שכונתית', rationale: 'שם עברי חם ומסורתי שמתחבר לאדמה, חיטה ומשפחתיות.' },
+        { he: 'טאבון', en: 'TABOON', vibeFit: ['warm_craft', 'bold_urban'], theme: 'bakery', style: 'מאפים חמים מהאבן ופוקאצ׳ות', rationale: 'שם חושי ומזמין שמבטיח תוצרת טרייה שיוצאת מיד מהאש.' },
+        { he: 'מילה', en: 'MILLA', vibeFit: ['quiet_luxury', 'warm_craft'], theme: 'bakery', style: 'פטיסרי בוטיק וקפה', rationale: 'שם רך, בינלאומי ומזמין שמתאים למותג קונדיטוריה עכשווי.' },
+        { he: 'שיפון', en: 'SHIFON', vibeFit: ['warm_craft', 'minimal_editorial'], theme: 'earth', style: 'מאפיית לחמים כפריים', rationale: 'שם ישיר וכנה שמדגיש אפייה מסורתית מחומרי גלם מלאים.' },
+        { he: 'לישה', en: 'LISHA', vibeFit: ['warm_craft', 'calm_organic'], theme: 'bakery', style: 'אפייה בעבודת יד', rationale: 'שם אנושי שמציב את המלאכה הידנית והסבלנות בחזית.' },
+        { he: 'קרוסטה', en: 'CROSTA', vibeFit: ['bold_urban', 'minimal_editorial'], theme: 'bakery', style: 'מאפייה אורבנית ופיצות מחמצת', rationale: 'שם קצבי ומודרני המזוהה עם אפייה בחום גבוה וקראסט מושלם.' }
+      ],
+      wellness: [
+        { he: 'סומה', en: 'SOMA', vibeFit: ['minimal_editorial', 'quiet_luxury'], theme: 'wellness', style: 'סטודיו לפילאטיס מכשירים ותנועה', rationale: 'מונח מוכר בעולם התנועה — קצר, רך ובעל נוכחות בינלאומית.' },
+        { he: 'נשימה', en: 'NESHIMA', vibeFit: ['calm_organic', 'minimal_editorial'], theme: 'wellness', style: 'מרכז ליוגה, מיינדפולנס ותנועה', rationale: 'שם עברי פשוט ועמוק שמזמין לעצור ולהאט את הקצב.' },
+        { he: 'איזון', en: 'IZUN', vibeFit: ['calm_organic', 'clean_clinical'], theme: 'wellness', style: 'קליניקה לבריאות, תנועה ושיקום', rationale: 'מילה ברורה שמגדירה את המהות של גוף ונפש בהרמוניה.' },
+        { he: 'קוטו', en: 'KOTO', vibeFit: ['minimal_editorial', 'calm_organic'], theme: 'wellness', style: 'מרחב מדיטציה, יוגה וריטריטים', rationale: 'שם קצר ושליו בהשראה יפנית שמתאים למותג וולנס עכשווי.' },
+        { he: 'דופק', en: 'DOFEK', vibeFit: ['bold_urban', 'smart_tech'], theme: 'tech', style: 'מועדון כושר ואימונים פונקציונליים', rationale: 'שם אנרגטי וקצבי שמבטא תנועה, חיוניות ועבודה קבוצתית.' },
+        { he: 'שקט', en: 'SHEKET', vibeFit: ['quiet_luxury', 'calm_organic'], theme: 'wellness', style: 'ספא עירוני ומתחם התאוששות', rationale: 'הבטחה מיידית למפלט רגוע מהקצב המהיר של העיר.' },
+        { he: 'אוויר', en: 'AVIR', vibeFit: ['minimal_editorial', 'calm_organic'], theme: 'wellness', style: 'סטודיו מואר ליוגה ותנועה רכה', rationale: 'שם קליל ואוורירי שיוצר תחושת מרחב, פתיחות ושחרור.' },
+        { he: 'מעיין', en: 'MAYAN', vibeFit: ['calm_organic', 'warm_craft'], theme: 'botanical', style: 'מרחב טיפולי מים, סאונה ובריאות', rationale: 'דימוי טבעי של זרימה, טוהר והתחדשות הגוף.' },
+        { he: 'קור', en: 'CORE', vibeFit: ['clean_clinical', 'smart_tech'], theme: 'wellness', style: 'סטודיו לאימוני כוח, יציבה ופילאטיס', rationale: 'מונח מקצועי וממוקד מעולם האימון הגופני.' },
+        { he: 'וִיטָה', en: 'VITA', vibeFit: ['smart_tech', 'clean_clinical'], theme: 'tech', style: 'מרכז לאורח חיים בריא ותזונה', rationale: 'שם בינלאומי קצר שמשדר חיוניות, בריאות ואנרגיה.' },
+        { he: 'תנועה', en: 'TNUA', vibeFit: ['bold_urban', 'warm_craft'], theme: 'wellness', style: 'בית למחול, פילאטיס ואימון גופני', rationale: 'מילה דינמית ונגישה שמאגדת מגוון שיטות תרגול תחת קורת גג אחת.' },
+        { he: 'שלווה', en: 'SHALVA', vibeFit: ['calm_organic', 'nostalgic_modern'], theme: 'wellness', style: 'מרכז טיפולים הוליסטיים ורוגע', rationale: 'שם ישראלי חם ומוכר שמעורר תחושת ביטחון ורוגע מיידי.' }
+      ]
+    };
+
+    /**
+     * Select an authentic business name tailored to the active industry & brand vibe
+     */
+    function synthesizeUniqueBrand(industryKey) {
+      const directory = REAL_BRAND_DIRECTORY[industryKey] || REAL_BRAND_DIRECTORY.coffee;
+      const vibeKey = state.selections.vibe?.key || '';
+
+      // Prefer names that match the active brand personality (vibe), while keeping variety
+      const vibeMatched = vibeKey
+        ? directory.filter(entry => Array.isArray(entry.vibeFit) && entry.vibeFit.includes(vibeKey))
+        : [];
+
+      const primaryPool = vibeMatched.length >= 4 && Math.random() < 0.78 ? vibeMatched : directory;
+      const chosen = pickFreshItem(primaryPool, item => `${industryKey}:${item.en}`) || directory[0];
+
+      const fullName = `${chosen.he} / ${chosen.en}`;
+      state.usedNamesHistory.add(fullName);
+      if (state.usedNamesHistory.size > 450) {
+        const firstKey = state.usedNamesHistory.values().next().value;
+        state.usedNamesHistory.delete(firstKey);
       }
 
-      // Avoid repeating the exact same option if multiple exist
-      const currentTitle = state.selections[catId]?.title;
-      if (pool.length > 1 && currentTitle) {
-        const filtered = pool.filter(opt => opt.title !== currentTitle);
-        if (filtered.length > 0) pool = filtered;
-      }
-
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
       return {
-        ...chosen,
-        colors: chosen.colors ? [...chosen.colors] : undefined,
-        dieValue: Math.floor(Math.random() * 6) + 1
+        name: fullName,
+        style: chosen.style,
+        tagline: chosen.rationale,
+        compatiblePalettes: THEME_TO_PALETTES[chosen.theme] || THEME_TO_PALETTES.earth
       };
     }
 
     /**
-     * Determine semantically appropriate palettes for the current brand name & industry
+     * Get compatible palette keys based on active brand name and industry
      */
-    function getAllowedPaletteKeys() {
-      const nameText = (state.selectedName || '').trim();
-
-      // Keyword-based semantic guardrails
-      if (/אדמה|חימר|חול|תלם|אבן/.test(nameText)) {
-        return ['clay_sand', 'espresso_terracotta', 'ochre_ink', 'monochrome_rust', 'olive_linen', 'pistachio_cocoa', 'saffron_teal'];
+    function getCompatiblePaletteKeys() {
+      const nameText = state.selectedName || '';
+      if (/קלייה|קפה|הקולה|אורג׳ין|כירה|קליאו|רוסטרה/.test(nameText)) {
+        return ['espresso_terracotta', 'amber_roast', 'burgundy_cream', 'ochre_ink', 'tangerine_espresso', 'saffron_teal', 'cherry_pistachio', 'vermilion_cream', 'saffron_espresso', 'walnut_cream'];
       }
-      if (/קלייה|קפה|הקולה|אורג׳ין/.test(nameText)) {
-        return ['espresso_terracotta', 'amber_roast', 'burgundy_cream', 'ochre_ink', 'tangerine_espresso', 'saffron_teal', 'cherry_pistachio', 'vermilion_cream'];
+      if (/שאור|חיטה|קרום|תנור|קרוסטה|פאנטרי|צרס/.test(nameText)) {
+        return ['ochre_ink', 'amber_roast', 'burgundy_cream', 'clay_sand', 'blush_fig', 'tangerine_espresso', 'vermilion_cream', 'cherry_pistachio', 'pistachio_cocoa', 'coral_sandstone'];
       }
-      if (/שאור|חיטה|קרום|תנור/.test(nameText)) {
-        return ['ochre_ink', 'amber_roast', 'burgundy_cream', 'clay_sand', 'blush_fig', 'tangerine_espresso', 'vermilion_cream', 'cherry_pistachio', 'pistachio_cocoa'];
+      if (/נבט|יער|צמח|בוטנ|נשימה|איזון|שקט|לורה|מרווה|סומה|מעיין/.test(nameText)) {
+        return ['olive_linen', 'charcoal_sage', 'silver_mineral', 'blush_fig', 'terracotta_sand', 'forest_butter', 'matcha_cream', 'pistachio_cocoa', 'peach_royal', 'lemon_ultramarine', 'botanical_kelp', 'eucalyptus_mist'];
       }
-      if (/נבט|יער|צמח|בוטנ|נשימה|איזון|שקט|לורה/.test(nameText)) {
-        return ['olive_linen', 'charcoal_sage', 'lavender_mineral', 'blush_fig', 'plum_sand', 'forest_butter', 'matcha_lilac', 'pistachio_cocoa', 'peach_royal', 'lemon_ultramarine'];
+      if (/קו|מידה|מרחב|ציר|פלס|טקטו|פורמה|אטריום/.test(nameText)) {
+        return ['slate_brass', 'monochrome_rust', 'charcoal_sage', 'cobalt_concrete', 'clay_sand', 'bauhaus_primary', 'klein_ochre', 'vermilion_cream', 'crimson_sky', 'mediterranean_cobalt', 'signal_orange_mono'];
       }
-      if (/קו|מידה|מרחב|ציר/.test(nameText)) {
-        return ['slate_brass', 'monochrome_rust', 'charcoal_sage', 'cobalt_concrete', 'clay_sand', 'bauhaus_primary', 'klein_ochre', 'vermilion_cream', 'crimson_sky'];
-      }
-      if (/מאזן|קצב|אופק|ערבה|טהור|דופק|PAY|LAB/i.test(nameText)) {
-        return ['cobalt_concrete', 'emerald_volt', 'indigo_coral', 'nordic_ice', 'slate_brass', 'cyber_lime_void', 'magenta_tangerine', 'electric_orchid', 'hyper_violet_gold', 'acid_mint_ink', 'marigold_cobalt', 'pantone_aqua_splash'];
+      if (/מאזן|קצב|אופק|ערבה|טהור|דופק|פלופיי|נקסוס|אקסיס|PAY|LAB/i.test(nameText)) {
+        return ['cobalt_concrete', 'emerald_volt', 'navy_coral', 'nordic_ice', 'slate_brass', 'cyber_lime_void', 'crimson_tangerine', 'midnight_gold', 'acid_mint_ink', 'klein_ochre', 'pantone_aqua_splash', 'glacier_slate', 'steel_amber'];
       }
 
       if (state.currentBrandObj?.compatiblePalettes) {
@@ -1558,12 +1202,53 @@
       const fallbackByIndustry = {
         coffee: ['espresso_terracotta', 'amber_roast', 'burgundy_cream', 'ochre_ink', 'clay_sand', 'tangerine_espresso', 'saffron_teal', 'cherry_pistachio', 'vermilion_cream', 'pantone_aqua_splash'],
         architecture: ['slate_brass', 'monochrome_rust', 'charcoal_sage', 'clay_sand', 'cobalt_concrete', 'bauhaus_primary', 'klein_ochre', 'crimson_sky', 'pantone_aqua_splash'],
-        cosmetics: ['olive_linen', 'lavender_mineral', 'blush_fig', 'plum_sand', 'nordic_ice', 'clay_sand', 'matcha_lilac', 'pistachio_cocoa', 'peach_royal', 'electric_orchid', 'pantone_aqua_splash'],
-        fintech: ['cobalt_concrete', 'emerald_volt', 'indigo_coral', 'nordic_ice', 'slate_brass', 'cyber_lime_void', 'magenta_tangerine', 'hyper_violet_gold', 'acid_mint_ink', 'marigold_cobalt', 'pantone_aqua_splash'],
+        cosmetics: ['olive_linen', 'silver_mineral', 'blush_fig', 'terracotta_sand', 'nordic_ice', 'clay_sand', 'matcha_cream', 'pistachio_cocoa', 'peach_royal', 'pantone_aqua_splash'],
+        fintech: ['cobalt_concrete', 'emerald_volt', 'navy_coral', 'nordic_ice', 'slate_brass', 'cyber_lime_void', 'crimson_tangerine', 'midnight_gold', 'acid_mint_ink', 'klein_ochre', 'pantone_aqua_splash'],
         bakery: ['ochre_ink', 'amber_roast', 'burgundy_cream', 'blush_fig', 'clay_sand', 'tangerine_espresso', 'vermilion_cream', 'cherry_pistachio', 'lemon_ultramarine'],
-        wellness: ['lavender_mineral', 'olive_linen', 'plum_sand', 'nordic_ice', 'indigo_coral', 'charcoal_sage', 'matcha_lilac', 'peach_royal', 'acid_mint_ink', 'cyber_lime_void', 'pantone_aqua_splash']
+        wellness: ['silver_mineral', 'olive_linen', 'terracotta_sand', 'nordic_ice', 'navy_coral', 'charcoal_sage', 'matcha_cream', 'peach_royal', 'acid_mint_ink', 'cyber_lime_void', 'pantone_aqua_splash']
       };
       return fallbackByIndustry[industryKey] || null;
+    }
+
+    /**
+     * Pick a coherent random option for a category with a D6 die roll
+     */
+    function getRandomOption(catId) {
+      const cat = BRAND_DATA[catId];
+      if (!cat || !Array.isArray(cat.options) || cat.options.length === 0) return null;
+
+      let pool = cat.options;
+      const currentKey = state.selections[catId]?.key;
+      const industry = state.selections.industry;
+
+      if (catId === 'audience' && industry?.compatibleAudiences) {
+        const compatible = pool.filter(opt => industry.compatibleAudiences.includes(opt.key));
+        if (compatible.length > 0 && Math.random() < 0.8) {
+          pool = compatible;
+        }
+      } else if (catId === 'vibe' && industry?.compatibleVibes) {
+        const compatible = pool.filter(opt => industry.compatibleVibes.includes(opt.key));
+        if (compatible.length > 0 && Math.random() < 0.8) {
+          pool = compatible;
+        }
+      } else if (catId === 'palette') {
+        const compatibleKeys = getCompatiblePaletteKeys();
+        if (Array.isArray(compatibleKeys) && compatibleKeys.length > 0 && Math.random() < 0.78) {
+          const compatible = pool.filter(opt => compatibleKeys.includes(opt.key));
+          if (compatible.length > 0) {
+            pool = compatible;
+          }
+        }
+      }
+
+      const nonRepeating = pool.filter(opt => opt.key !== currentKey);
+      const finalPool = nonRepeating.length > 0 ? nonRepeating : pool;
+      const chosen = finalPool[Math.floor(Math.random() * finalPool.length)];
+
+      return {
+        ...chosen,
+        dieValue: Math.floor(Math.random() * 6) + 1
+      };
     }
 
     /**
@@ -1582,17 +1267,47 @@
     }
 
     /**
-     * Update Live Brief Synthesis & Color Strip
+     * Update Live Brief Synthesis, Hero Frame & Color Strips
      */
     function updateBriefSummary() {
       const summaryEl = document.getElementById('briefSummaryText');
       const stripEl = document.getElementById('briefPaletteStrip');
       const topBarEl = document.getElementById('briefTopColorBar');
 
+      const heroBrandEl = document.getElementById('heroLiveBrandName');
+      const heroSectorEl = document.getElementById('heroSectorTag');
+      const heroVibeEl = document.getElementById('heroLiveVibe');
+      const heroPaletteEl = document.getElementById('heroPalettePreview');
+      const heroTopBarEl = document.getElementById('heroTopColorBar');
+
       const s = state.selections;
       if (!s.industry || !summaryEl) return;
 
       const brandDisplay = state.selectedName || 'המותג';
+      const colors = s.palette?.colors || [];
+
+      if (heroBrandEl) heroBrandEl.textContent = brandDisplay;
+      if (heroSectorEl) heroSectorEl.textContent = s.industry.title;
+      if (heroVibeEl) heroVibeEl.textContent = s.vibe.title + ' · ' + s.audience.title;
+
+      if (heroPaletteEl) {
+        heroPaletteEl.innerHTML = colors
+          .map(
+            hex => `
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-full h-9 rounded-lg border border-black/10 dark:border-white/15" style="background-color: ${hex};"></span>
+              <span class="font-mono text-[10px] text-muted">${hex}</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      if (heroTopBarEl) {
+        heroTopBarEl.innerHTML = colors
+          .map(hex => `<div class="flex-1 h-full" style="background-color: ${hex};"></div>`)
+          .join('');
+      }
 
       summaryEl.innerHTML = `
         עיצוב לוגו וזהות מותגית עבור <strong class="font-semibold underline decoration-accent decoration-2 underline-offset-4">${brandDisplay}</strong> —
@@ -1601,13 +1316,12 @@
         בשילוב פלטת הצבעים המוגדרת למותג.
       `;
 
-      const colors = s.palette?.colors || [];
       if (stripEl) {
         stripEl.innerHTML = colors
           .map(
             hex => `
             <button type="button" data-copy-hex="${hex}" title="העתק ${hex}"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-hairline bg-canvas hover:border-ink text-xs font-mono text-ink transition cursor-pointer">
+              class="ui-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline bg-canvas hover:border-ink text-xs font-mono text-ink cursor-pointer">
               <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background-color: ${hex};"></span>
               <span>${hex}</span>
             </button>
@@ -1692,11 +1406,10 @@
         const bgCanvas = isDark ? '#0E0E0E' : '#F8F8F6';
         const bgSurface = isDark ? '#171717' : '#FFFFFF';
         const inkColor = isDark ? '#F2F2EF' : '#141413';
-        const mutedColor = isDark ? '#989792' : '#6E6D68';
+        const mutedColor = isDark ? '#A1A09A' : '#5C5B57';
         const hairlineColor = isDark ? '#2A2A27' : '#E2E1DC';
         const colors = s.palette?.colors || ['#141413', '#F8F8F6', '#E04F33', '#989792', '#D4D4D8'];
 
-        // 1. Base Canvas Background & Subtle Editorial Grid
         ctx.fillStyle = bgCanvas;
         ctx.fillRect(0, 0, width, height);
 
@@ -1715,7 +1428,6 @@
           ctx.stroke();
         }
 
-        // 2. Main Outer Specimen Frame
         const pad = 56;
         const cardX = pad;
         const cardY = pad;
@@ -1729,7 +1441,6 @@
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Top 5-Color Specimen Ribbon
         ctx.save();
         drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 28);
         ctx.clip();
@@ -1744,7 +1455,6 @@
         const innerRight = cardX + cardW - 56;
         const innerW = innerRight - innerX;
 
-        // 3. Header Metadata Row
         ctx.direction = 'ltr';
         ctx.textAlign = 'left';
         ctx.font = '500 14px "IBM Plex Mono", monospace';
@@ -1758,7 +1468,6 @@
         const dateStr = new Date().toLocaleDateString('he-IL');
         ctx.fillText('רולטה - אתגר המיתוג הגדול · ' + dateStr, innerRight, cardY + 64);
 
-        // Divider
         ctx.strokeStyle = hairlineColor;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -1766,23 +1475,22 @@
         ctx.lineTo(innerRight, cardY + 88);
         ctx.stroke();
 
-        // 4. Stage 01: Brand Name Hero Block
         let cursorY = cardY + 136;
         ctx.direction = 'rtl';
         ctx.textAlign = 'right';
-        ctx.font = '600 15px "IBM Plex Mono", monospace';
+        ctx.font = '500 15px "IBM Plex Sans Hebrew", "IBM Plex Sans", sans-serif';
         ctx.fillStyle = '#E04F33';
-        ctx.fillText('01 // שם המותג', innerRight, cursorY);
+        ctx.fillText('שם המותג', innerRight, cursorY);
 
         cursorY += 58;
-        ctx.font = '400 50px "Gveret Levin", "Rubik", sans-serif';
+        ctx.font = '500 48px "Fredoka", "IBM Plex Sans Hebrew", sans-serif';
         ctx.fillStyle = inkColor;
         const brandTitle = state.selectedName || 'מותג ללא שם';
         ctx.fillText(brandTitle, innerRight, cursorY);
 
         if (state.currentBrandObj?.tagline) {
           cursorY += 38;
-          ctx.font = '400 21px "Rubik", sans-serif';
+          ctx.font = '400 20px "IBM Plex Sans Hebrew", "IBM Plex Sans", sans-serif';
           ctx.fillStyle = mutedColor;
           const tagLines = wrapCanvasText(ctx, state.currentBrandObj.tagline, innerW);
           tagLines.forEach(line => {
@@ -1793,7 +1501,6 @@
           cursorY += 24;
         }
 
-        // Divider
         cursorY += 18;
         ctx.strokeStyle = hairlineColor;
         ctx.beginPath();
@@ -1801,11 +1508,10 @@
         ctx.lineTo(innerRight, cursorY);
         ctx.stroke();
 
-        // 5. Stage 02: Personality & Aesthetic Blocks (2x2 Grid)
         cursorY += 44;
-        ctx.font = '600 15px "IBM Plex Mono", monospace';
+        ctx.font = '500 15px "IBM Plex Sans Hebrew", "IBM Plex Sans", sans-serif';
         ctx.fillStyle = '#E04F33';
-        ctx.fillText('02 // אישיות ואסתטיקת המותג', innerRight, cursorY);
+        ctx.fillText('אישיות ואסתטיקת המותג', innerRight, cursorY);
 
         cursorY += 28;
         const colGap = 24;
@@ -1813,14 +1519,14 @@
         const boxH = 195;
 
         const gridItems = [
-          { code: 'SECTOR', label: 'תחום עיסוק', title: s.industry.title, detail: s.industry.detail },
-          { code: 'AUDIENCE', label: 'קהל יעד', title: s.audience.title, detail: s.audience.detail },
-          { code: 'PERSONALITY', label: 'אישיות וטון המותג', title: s.vibe.title, detail: s.vibe.detail },
-          { code: 'PALETTE', label: 'פלטת צבעים', title: colors.join(' · '), detail: s.palette.detail }
+          { label: 'תחום עיסוק', title: s.industry.title, detail: s.industry.detail },
+          { label: 'קהל יעד', title: s.audience.title, detail: s.audience.detail },
+          { label: 'אישיות וטון המותג', title: s.vibe.title, detail: s.vibe.detail },
+          { label: 'פלטת צבעים', title: colors.join(' · '), detail: s.palette.detail }
         ];
 
         gridItems.forEach((item, idx) => {
-          const col = idx % 2; // 0 = right column in RTL, 1 = left column
+          const col = idx % 2;
           const row = Math.floor(idx / 2);
           const bx = col === 0 ? innerRight - boxW : innerX;
           const by = cursorY + row * (boxH + colGap);
@@ -1837,11 +1543,11 @@
 
           ctx.direction = 'rtl';
           ctx.textAlign = 'right';
-          ctx.font = '500 13px "Rubik", sans-serif';
+          ctx.font = '500 13px "IBM Plex Sans Hebrew", "IBM Plex Sans", sans-serif';
           ctx.fillStyle = mutedColor;
-          ctx.fillText(item.label + ' · ' + item.code, bRight, by + 34);
+          ctx.fillText(item.label, bRight, by + 34);
 
-          ctx.font = '400 22px "Gveret Levin", "Rubik", sans-serif';
+          ctx.font = '600 20px "IBM Plex Sans Hebrew", "IBM Plex Sans", sans-serif';
           ctx.fillStyle = inkColor;
           const titleLines = wrapCanvasText(ctx, item.title, bMaxW).slice(0, 2);
           let ty = by + 68;
@@ -1862,12 +1568,11 @@
 
         cursorY += boxH * 2 + colGap + 44;
 
-        // 6. Stage 03: 5-Color Swatch Specimen Strip
         ctx.direction = 'rtl';
         ctx.textAlign = 'right';
-        ctx.font = '600 15px "IBM Plex Mono", monospace';
+        ctx.font = '500 15px "IBM Plex Sans Hebrew", "IBM Plex Sans", sans-serif';
         ctx.fillStyle = '#E04F33';
-        ctx.fillText('03 // ספסימן פלטת צבעים (5 גוונים)', innerRight, cursorY);
+        ctx.fillText('ספסימן פלטת צבעים (5 גוונים)', innerRight, cursorY);
 
         cursorY += 24;
         const swatchGap = 16;
@@ -1883,7 +1588,6 @@
           ctx.lineWidth = 1.5;
           ctx.stroke();
 
-          // HEX Badge below swatch
           ctx.direction = 'ltr';
           ctx.textAlign = 'center';
           ctx.font = '500 15px "IBM Plex Mono", monospace';
@@ -1893,7 +1597,6 @@
 
         cursorY += swatchH + 68;
 
-        // 7. Narrative Brief Summary Box at Bottom
         const summaryBoxH = cardY + cardH - 56 - cursorY;
         drawRoundedRect(ctx, innerX, cursorY, innerW, summaryBoxH, 18);
         ctx.fillStyle = bgCanvas;
@@ -1906,7 +1609,7 @@
         const sumMaxW = innerW - 56;
         ctx.direction = 'rtl';
         ctx.textAlign = 'right';
-        ctx.font = '600 14px "Rubik", sans-serif';
+        ctx.font = '600 14px "IBM Plex Sans Hebrew", "IBM Plex Sans", sans-serif';
         ctx.fillStyle = mutedColor;
         ctx.fillText('סיכום הבריף המלא', sumRight, cursorY + 34);
 
@@ -1930,7 +1633,6 @@
           sy += 30;
         });
 
-        // Trigger PNG Download
         try {
           const dataUrl = canvas.toDataURL('image/png');
           const safeSlug = brandTitle
@@ -1974,7 +1676,7 @@
         .join('');
 
       return `
-        <svg class="w-5 h-5 shrink-0 ${isRolling ? 'animate-die-roll' : ''}" viewBox="0 0 24 24" fill="none">
+        <svg class="w-5 h-5 shrink-0 ${isRolling ? 'animate-die-roll' : ''}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="var(--die-bg)" stroke="var(--die-stroke)" stroke-width="1.5" />
           ${circles}
         </svg>
@@ -2079,7 +1781,7 @@
         listEl.innerHTML = `
           <div class="text-center py-12 text-muted text-sm">
             עדיין לא נשמרו בריפים.<br />
-            לחצו על <strong>שמור למועדפים</strong> בתחתית הבריף.
+            לחצו על <strong>שמור בריף</strong> בתחתית העמוד.
           </div>
         `;
         return;
@@ -2099,8 +1801,8 @@
                   <div class="font-semibold text-sm text-ink">${item.brandName || 'מותג ללא שם'}</div>
                   <div class="text-xs text-muted">${s.industry?.title || ''} · ${item.createdAt}</div>
                 </div>
-                <button type="button" data-delete-saved="${item.id}" title="מחק בריף"
-                  class="text-xs text-muted hover:text-red-500 px-1.5 py-0.5 cursor-pointer">✕</button>
+                <button type="button" data-delete-saved="${item.id}" aria-label="מחק בריף"
+                  class="text-xs text-muted hover:text-red-500 min-w-[32px] min-h-[32px] cursor-pointer">✕</button>
               </div>
               <div class="text-xs text-muted leading-relaxed">
                 ${s.vibe?.title || ''} · ${(s.palette?.colors || []).join(', ')}
@@ -2109,11 +1811,11 @@
                 <div class="flex items-center gap-1">${colors}</div>
                 <div class="flex items-center gap-1.5">
                   <button type="button" data-copy-saved="${item.id}"
-                    class="px-2.5 py-1 rounded-lg border border-hairline bg-surface hover:border-ink text-[11px] font-medium text-ink cursor-pointer">
+                    class="ui-btn px-3 py-1.5 rounded-lg border border-hairline bg-surface hover:border-ink text-[11px] font-medium text-ink cursor-pointer">
                     העתק
                   </button>
                   <button type="button" data-load-saved="${item.id}"
-                    class="px-2.5 py-1 rounded-lg bg-ink text-surface text-[11px] font-medium cursor-pointer">
+                    class="ui-btn px-3 py-1.5 rounded-lg bg-ink text-surface text-[11px] font-medium cursor-pointer">
                     טען לבמה
                   </button>
                 </div>
@@ -2159,7 +1861,6 @@
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
 
-      // Roll 1 unique focused option per category on initial load
       state.selections.industry = getRandomOption('industry');
       const initBrand = synthesizeUniqueBrand(state.selections.industry.key);
       state.currentBrandObj = { ...initBrand };
@@ -2184,16 +1885,13 @@
       renderBrandNameSection(false);
       loadSavedBriefs();
 
-      // Theme Toggle Button
       document.getElementById('themeToggleBtn').addEventListener('click', () => {
         playUiSound('click');
         applyTheme(!state.darkMode);
       });
 
-      // Primary Roll All Button
       document.getElementById('rollAllBtn').addEventListener('click', rollAll);
 
-      // Unlock All Button
       document.getElementById('unlockAllBtn').addEventListener('click', () => {
         ALL_CATEGORY_ORDER.forEach(catId => (state.locked[catId] = false));
         state.nameLocked = false;
@@ -2203,12 +1901,11 @@
         showToast('כל הנעילות שוחררו');
       });
 
-      // Brand Name Section Controls
       document.getElementById('refreshNamesBtn').addEventListener('click', () => {
         if (state.nameLocked) return;
         playDiceSound(true);
         spinBrandWheelLogo(120);
-        generateBrandNames(false, true);
+        generateBrandNames(true, true);
       });
 
       document.getElementById('lockNameBtn').addEventListener('click', () => {
@@ -2218,7 +1915,6 @@
         renderCards([]);
       });
 
-      // Sound Toggle
       document.getElementById('soundToggleBtn').addEventListener('click', () => {
         state.soundEnabled = !state.soundEnabled;
         document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
@@ -2226,20 +1922,14 @@
         if (state.soundEnabled) playDiceSound(true);
       });
 
-      // Copy, Download Specimen & Save Brief Buttons
       document.getElementById('downloadSpecimenBtn').addEventListener('click', downloadBriefSpecimenPNG);
 
       document.getElementById('copyBriefBtn').addEventListener('click', () => {
         copyTextToClipboard(getPlainTextBrief(), 'הבריף המלא הועתק ללוח!');
       });
 
-      document.getElementById('headerCopyBriefBtn').addEventListener('click', () => {
-        copyTextToClipboard(getPlainTextBrief(), 'הבריף המלא הועתק ללוח!');
-      });
-
       document.getElementById('saveBriefBtn').addEventListener('click', saveCurrentBrief);
 
-      // Saved Drawer Controls
       document.getElementById('openSavedBtn').addEventListener('click', openSavedDrawer);
       document.getElementById('closeSavedBtn').addEventListener('click', closeSavedDrawer);
       document.getElementById('closeSavedFooterBtn').addEventListener('click', closeSavedDrawer);
@@ -2251,23 +1941,19 @@
         showToast('כל הבריפים השמורים נמחקו');
       });
 
-      // Event Delegation for Dynamic Elements
       document.body.addEventListener('click', e => {
-        // Toggle Lock
         const lockBtn = e.target.closest('[data-toggle-lock]');
         if (lockBtn) {
           toggleLock(lockBtn.dataset.toggleLock);
           return;
         }
 
-        // Roll Single Card
         const rollBtn = e.target.closest('[data-roll-single]');
         if (rollBtn && !rollBtn.disabled) {
           rollSingle(rollBtn.dataset.rollSingle);
           return;
         }
 
-        // Copy HEX color swatch
         const hexBtn = e.target.closest('[data-copy-hex]');
         if (hexBtn) {
           const hex = hexBtn.dataset.copyHex;
@@ -2275,14 +1961,12 @@
           return;
         }
 
-        // Copy Brand Name button
         const copyNameBtn = e.target.closest('[data-copy-brand-name]');
         if (copyNameBtn) {
           copyTextToClipboard(state.selectedName, 'שם המותג הועתק ללוח!');
           return;
         }
 
-        // Saved Drawer actions
         const deleteSaved = e.target.closest('[data-delete-saved]');
         if (deleteSaved) {
           const id = deleteSaved.dataset.deleteSaved;
@@ -2328,7 +2012,6 @@
         }
       });
 
-      // Keyboard Shortcut: Spacebar to Roll All (unless typing)
       document.addEventListener('keydown', e => {
         const activeTag = document.activeElement?.tagName;
         const isEditing =
